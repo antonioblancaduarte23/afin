@@ -23,7 +23,8 @@ lib/
       eleccion_repository.dart  origen de datos (hoy assets; después Firestore)
     providers.dart      providers de Riverpod
     app.dart            MaterialApp + go_router
-    ui/                 pantallas
+    progreso.dart       estado del usuario, guardado con shared_preferences
+    ui/                 pantallas: inicio, cuestionario, resultados, ficha de partido
 assets/elecciones/      un JSON por elección
 test/                   pruebas unitarias y de widgets
 docs/formato_json.md    formato del JSON por elección
@@ -66,5 +67,5 @@ Cada elección es un JSON autocontenido (formato en [docs/formato_json.md](docs/
 
 - [x] Esqueleto, motor de afinidad, modelo de datos y filtro por provincia, con pruebas.
 - [ ] Firebase (Firestore + Hosting) e importador a Firestore: requiere crear el proyecto con la cuenta de Google del autor.
-- [ ] Cuestionario, resultados, ficha de partido y guardado local del progreso.
+- [x] Pantallas: inicio (elección y provincia), cuestionario, resultados y ficha de partido, con progreso guardado en el dispositivo.
 - [ ] Datos del 29-N de 2026.
