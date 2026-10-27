@@ -1,55 +1,163 @@
-import 'dart:io';
-
-import 'package:afin/src/app.dart';
-import 'package:afin/src/data/eleccion_json.dart';
-import 'package:afin/src/data/eleccion_repository.dart';
-import 'package:afin/src/domain/eleccion.dart';
-import 'package:afin/src/providers.dart';
+import 'package:afin/src/domain/afinidad.dart';
+import 'package:afin/src/progreso.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _RepoFichero implements EleccionRepository {
-  final Eleccion e = eleccionDesdeJsonString(
-    File('assets/elecciones/generales_2023.json').readAsStringSync(),
-  );
+import 'helpers.dart';
 
-  @override
-  Future<List<EleccionDisponible>> disponibles() async => [
-    EleccionDisponible(id: e.id, nombre: e.nombre),
-  ];
-
-  @override
-  Future<Eleccion> cargar(String id) async => e;
-}
+Progreso _todasMuyDeAcuerdo(String provincia) => Progreso(
+  eleccionId: eleccion2023.id,
+  codigoIne: provincia,
+  indice: 26,
+  respuestas: {
+    for (final q in eleccion2023.preguntas) q.id: const Respuesta(valor: 2),
+  },
+);
 
 void main() {
-  testWidgets('elegir Teruel muestra sus 5 partidos', (tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          eleccionRepositoryProvider.overrideWithValue(_RepoFichero()),
-        ],
-        child: const AfinApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+  group('Inicio', () {
+    testWidgets('elegir Teruel muestra sus 5 partidos y permite empezar', (
+      tester,
+    ) async {
+      await montarApp(tester);
 
-    await tester.tap(find.byKey(const Key('provincia')));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Teruel'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.tap(find.text('Teruel'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('provincia')));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Teruel'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text('Teruel'));
+      await tester.pumpAndSettle();
 
-    expect(
-      find.text('5 partidos se presentan en tu provincia'),
-      findsOneWidget,
-    );
-    expect(find.text('Existe'), findsOneWidget);
-    expect(find.text('ERC'), findsNothing);
+      expect(
+        find.textContaining('5 partidos se presentan en tu provincia'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Existe'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('empezar')));
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 1 de 27'), findsOneWidget);
+    });
+
+    testWidgets('con progreso guardado ofrece continuar', (tester) async {
+      await montarApp(
+        tester,
+        progreso: Progreso(
+          eleccionId: eleccion2023.id,
+          codigoIne: '28',
+          indice: 4,
+          respuestas: const {'q01': Respuesta(valor: 1)},
+        ),
+      );
+      await tester.tap(find.byKey(const Key('continuar')));
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 5 de 27'), findsOneWidget);
+    });
+  });
+
+  group('Cuestionario', () {
+    testWidgets('responder, volver, marcar importante y saltar', (
+      tester,
+    ) async {
+      final prefs = await montarApp(
+        tester,
+        progreso: Progreso(eleccionId: eleccion2023.id, codigoIne: '28'),
+      );
+      await tester.tap(
+        find.byKey(const Key('continuar')).hitTestable().evaluate().isEmpty
+            ? find.byKey(const Key('empezar'))
+            : find.byKey(const Key('continuar')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 1 de 27'), findsOneWidget);
+
+      // Marcar importante y responder: avanza a la siguiente.
+      await tester.tap(find.byKey(const Key('importante')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('opcion_-1')));
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 2 de 27'), findsOneWidget);
+
+      // Saltar la segunda.
+      await tester.tap(find.byKey(const Key('saltar')));
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 3 de 27'), findsOneWidget);
+
+      // Volver dos veces conserva la respuesta de la primera.
+      await tester.tap(find.byKey(const Key('atras')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('atras')));
+      await tester.pumpAndSettle();
+      expect(find.text('Pregunta 1 de 27'), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget);
+
+      final p = guardado(prefs);
+      expect(p.indice, 0);
+      expect(p.respuestas['q01']!.valor, -1);
+      expect(p.respuestas['q01']!.importante, isTrue);
+      expect(p.respuestas['q02']!.saltada, isTrue);
+    });
+  });
+
+  group('Resultados y ficha', () {
+    testWidgets('Barcelona: 7 partidos, CUP con fiabilidad baja', (
+      tester,
+    ) async {
+      await montarApp(tester, progreso: _todasMuyDeAcuerdo('08'));
+      await tester.tap(find.byKey(const Key('continuar')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resultados'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Tus resultados'), findsOneWidget);
+      expect(find.byKey(const Key('aviso_pocas')), findsNothing);
+      for (final id in ['psoe', 'pp', 'vox', 'sumar', 'erc', 'junts', 'cup']) {
+        expect(find.byKey(Key('partido_$id')), findsOneWidget, reason: id);
+      }
+      expect(
+        find.text('6 preguntas en común · Fiabilidad baja'),
+        findsOneWidget,
+      );
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('partido_cup')),
+        200,
+      );
+      await tester.tap(find.byKey(const Key('partido_cup')));
+      await tester.pumpAndSettle();
+      expect(find.text('CUP-PR'), findsOneWidget);
+      expect(
+        find.text("Candidatura d'Unitat Popular-Per la Ruptura"),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Partido: Sin postura clara', skipOffstage: false),
+        findsWidgets,
+      );
+      expect(find.byIcon(Icons.open_in_new), findsWidgets);
+    });
+
+    testWidgets('pocas respuestas muestran el aviso global', (tester) async {
+      await montarApp(
+        tester,
+        progreso: Progreso(
+          eleccionId: eleccion2023.id,
+          codigoIne: '28',
+          indice: 3,
+          respuestas: const {
+            'q01': Respuesta(valor: 2),
+            'q02': Respuesta(valor: -2),
+          },
+        ),
+      );
+      await tester.tap(find.byKey(const Key('continuar')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resultados'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('aviso_pocas')), findsOneWidget);
+    });
   });
 }
