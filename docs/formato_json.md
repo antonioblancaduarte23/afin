@@ -18,7 +18,7 @@ Un fichero por elección en `assets/elecciones/`. Lo valida `eleccionDesdeJson` 
 | `partido`, `pregunta` | string | deben existir |
 | `valor` | int o null | -2..+2; `null` = sin postura clara |
 | `sin_postura_clara` | bool | `true` si y solo si `valor` es `null` |
-| `fuente_tipo` | string | `programa_2023`, `votacion_congreso_xiv` o `sin_fuente` (también se aceptan `programa` y `votacion_congreso`) |
+| `fuente_tipo` | string | `programa` o `votacion_congreso`, con sufijo opcional de año o legislatura (`programa_2026`, `votacion_congreso_xv`...), o `sin_fuente` |
 | `url` | string | obligatoria si hay `valor` |
 | `cita`, `nota`, `discrepancia` | string o null | se muestran en la ficha del partido |
 
