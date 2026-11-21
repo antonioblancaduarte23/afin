@@ -12,6 +12,11 @@ const _ruta2023 = 'assets/elecciones/generales_2023.json';
 Map<String, dynamic> _json2023() =>
     jsonDecode(File(_ruta2023).readAsStringSync()) as Map<String, dynamic>;
 
+const _ruta2026 = 'assets/elecciones/generales_2026.json';
+
+Map<String, dynamic> _json2026() =>
+    jsonDecode(File(_ruta2026).readAsStringSync()) as Map<String, dynamic>;
+
 // Ida y vuelta por JSON para tener los mismos tipos que un fichero real.
 Map<String, dynamic> _minimo() => jsonDecode(
   jsonEncode({
@@ -97,9 +102,51 @@ void main() {
     });
   });
 
+  group('JSON 29-N 2026 (datos reales)', () {
+    late Eleccion e;
+    setUpAll(() => e = eleccionDesdeJson(_json2026()));
+
+    test('se carga sin errores con 12 partidos y 27 preguntas', () {
+      expect(e.partidos, hasLength(12));
+      expect(e.preguntas, hasLength(27));
+      expect(e.posturas, hasLength(12 * 27));
+    });
+
+    test('toda postura con valor tiene fuente', () {
+      for (final p in e.posturas.where((p) => !p.sinPosturaClara)) {
+        expect(p.tipoFuente, isNot(TipoFuente.sinFuente));
+        expect(p.url, isNotNull, reason: '${p.partidoId}/${p.preguntaId}');
+      }
+    });
+
+    test('candidaturas: Frente Amplio no va en Valencia y Compromís sí', () {
+      Set<String> en(String c) =>
+          partidosEnProvincia(e, c).map((p) => p.id).toSet();
+      expect(en('46'), containsAll(['compromis', 'psoe', 'pp', 'vox']));
+      expect(en('46'), isNot(contains('fa')));
+      expect(en('31'), containsAll(['bildu', 'pp']));
+      expect(en('31'), isNot(contains('erc')));
+      expect(en('08'), containsAll(['erc', 'junts', 'fa']));
+    });
+  });
+
   group('validación', () {
     test('acepta un JSON mínimo correcto', () {
       expect(eleccionDesdeJson(_minimo()).posturas.single.valor, 1);
+    });
+
+    test('acepta tipos de fuente con año o legislatura', () {
+      final j = _minimo();
+      final p = (j['posturas'] as List).first as Map<String, dynamic>;
+      for (final t in ['programa_2026', 'votacion_congreso_xv']) {
+        p['fuente_tipo'] = t;
+        expect(
+          eleccionDesdeJson(j).posturas.single.tipoFuente,
+          isNot(TipoFuente.sinFuente),
+        );
+      }
+      p['fuente_tipo'] = 'tuit';
+      expect(() => eleccionDesdeJson(j), _errorQueContiene('desconocido'));
     });
 
     test('rechaza valores fuera de rango', () {

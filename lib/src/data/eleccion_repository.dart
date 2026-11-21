@@ -26,6 +26,7 @@ class AssetEleccionRepository implements EleccionRepository {
   final AssetBundle _bundle;
 
   static const _ficheros = {
+    'generales-2026-11-29': 'assets/elecciones/generales_2026.json',
     'generales-2023-07-23': 'assets/elecciones/generales_2023.json',
   };
 
