@@ -1,9 +1,9 @@
 /*
- * Afín · portal web · js/descarga.js
- * Función: muestra la huella SHA-256 y la versión del APK publicado.
+ * Afín · muestra la huella SHA-256 y la versión del APK publicado
+ * Autor: Antonio Blanca Duarte
+ *
  * Lee descargas/afin.apk.sha256 (lo genera scripts/build_hosting.sh);
  * si no existe, deja el texto por defecto de la página.
- * Autor: Antonio Blanca Duarte
  */
 (function () {
   'use strict';

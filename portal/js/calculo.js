@@ -1,9 +1,9 @@
 /*
- * Afín · portal web · js/calculo.js
- * Función: ejemplo interactivo de la portada. Calcula la coincidencia en
- * una pregunta con la misma fórmula que el motor de la app:
- * coincidencia = 1 − |usuario − partido| / 4, en la escala −2..+2.
+ * Afín · ejemplo interactivo de la portada: calcula la coincidencia de una pregunta
  * Autor: Antonio Blanca Duarte
+ *
+ * Usa la misma fórmula que el motor de la app:
+ * coincidencia = 1 − |usuario − partido| / 4, en la escala −2..+2.
  */
 (function () {
   'use strict';

@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Afín · scripts/build_hosting.sh
-# Función: prepara build/hosting/, la carpeta pública de Firebase Hosting.
+# Afín · prepara build/hosting/, la carpeta pública de Firebase Hosting
+# Autor: Antonio Blanca Duarte
 #   /            portal web estático (carpeta portal/)
 #   /app/        app Flutter web, compilada con --base-href /app/
 #   /descargas/  APK de Android y su huella SHA-256, si se ha compilado
 # Uso: scripts/build_hosting.sh [--apk]   (--apk compila también el APK)
 # Después: firebase deploy --only hosting
-# Autor: Antonio Blanca Duarte
 set -euo pipefail
 
 raiz="$(cd "$(dirname "$0")/.." && pwd)"

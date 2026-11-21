@@ -1,12 +1,12 @@
 /*
- * Afín · portal web · js/contacto.js
- * Función: valida el formulario de contacto y guarda el mensaje en la
- * colección "contactos" de Cloud Firestore, sin servidor propio.
- * Las reglas de Firestore solo permiten crear documentos con estos campos
- * exactos (nombre, email, motivo, mensaje, creado) y nadie puede leerlos
- * desde la web. Incluye un campo trampa contra bots y un límite de un
- * envío por minuto en el navegador.
+ * Afín · valida el formulario de contacto y lo guarda en Firestore
  * Autor: Antonio Blanca Duarte
+ *
+ * Guarda el mensaje en la colección "contactos" de Cloud Firestore, sin
+ * servidor propio. Las reglas de Firestore solo permiten crear documentos
+ * con estos campos exactos (nombre, email, motivo, mensaje, creado) y nadie
+ * puede leerlos desde la web. Incluye un campo trampa contra bots y un
+ * límite de un envío por minuto en el navegador.
  */
 import { firebaseConfig } from './firebase-config.js';
 
