@@ -825,10 +825,10 @@
   {
    "id": "q19",
    "bloque": "inmigracion",
-   "texto": "Debería aprobarse una regularización extraordinaria de las personas inmigrantes que ya viven y trabajan en España.",
+   "texto": "La regularización extraordinaria de inmigrantes aprobada en 2026 fue una medida acertada.",
    "sentido": "izq",
-   "ancla_fuente": "Programas 2023 (ILP regularización en recogida de firmas)",
-   "estado": "validada_2023"
+   "ancla_fuente": "Regularización extraordinaria aprobada por real decreto en abril de 2026",
+   "estado": "reformulada_2026"
   },
   {
    "id": "q20",
@@ -5126,6 +5126,6 @@
   "verificacion": "Todas las citas se comprobaron automáticamente contra el texto extraído del PDF en la página indicada (o la siguiente, si la cita cruza el salto de página).",
   "partidos": "Partidos con diputados en la XV legislatura (incluido el Grupo Mixto) que concurren al 29N, o sucesores directos (Frente Amplio por Sumar). Decisión de Antonio del 21/11/2026.",
   "programas": "Junts: copia del programa en tualcentre.cat (no está en junts.cat). Compromís: versión de frontvalencia.org (57 págs.).",
-  "pregunta_q19": "La regularización extraordinaria se aprobó por real decreto en abril de 2026. Propuesta pendiente de Antonio: reformular como «La regularización extraordinaria de inmigrantes aprobada en 2026 fue una medida acertada». La codificación vale para ambas redacciones."
+  "pregunta_q19": "Reformulada para el 29N (decisión de Antonio, 21/11/2026): la regularización extraordinaria ya se aprobó por real decreto en abril de 2026. En el 23J se mantiene la redacción original."
  }
 }
