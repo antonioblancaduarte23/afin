@@ -1,3 +1,6 @@
+// Afín · Pruebas del motor de afinidad.
+// Autor: Antonio Blanca Duarte
+
 import 'package:afin/src/domain/afinidad.dart';
 import 'package:flutter_test/flutter_test.dart';
 

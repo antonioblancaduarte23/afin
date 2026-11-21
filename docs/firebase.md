@@ -51,3 +51,5 @@ El importador valida con las mismas reglas que la app, calcula la versión (SHA-
 
 - **Secreto:** la clave de la cuenta de servicio (`*firebase-adminsdk*.json`). Nunca en el repositorio ni en el chat; `.gitignore` la excluye.
 - **No secreto:** `lib/firebase_options.dart` (apiKey, appId, projectId). Identifica el proyecto ante Google y va en el código de cualquier app; lo que protege los datos son las reglas de seguridad.
+
+> Nota: `flutterfire configure` sobrescribe `lib/firebase_options.dart`; hay que volver a poner la cabecera de autor después.

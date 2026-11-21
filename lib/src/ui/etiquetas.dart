@@ -1,3 +1,6 @@
+// Afín · Textos y colores compartidos por las pantallas.
+// Autor: Antonio Blanca Duarte
+
 import 'package:flutter/material.dart';
 
 import '../domain/afinidad.dart';

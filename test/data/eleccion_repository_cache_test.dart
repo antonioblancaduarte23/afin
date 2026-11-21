@@ -1,3 +1,6 @@
+// Afín · Pruebas de la lectura desde Firestore y de la caché local.
+// Autor: Antonio Blanca Duarte
+
 import 'dart:async';
 import 'dart:convert';
 

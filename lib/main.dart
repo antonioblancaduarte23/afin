@@ -1,3 +1,6 @@
+// Afín · Punto de entrada: inicializa preferencias y Firebase y arranca la app.
+// Autor: Antonio Blanca Duarte
+
 /// Punto de entrada: prepara preferencias y Firebase y arranca la app.
 library;
 

@@ -1,3 +1,6 @@
+// Afín · Estado del cuestionario del usuario y su guardado en el dispositivo.
+// Autor: Antonio Blanca Duarte
+
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';

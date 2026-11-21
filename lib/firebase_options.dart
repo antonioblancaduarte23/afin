@@ -1,3 +1,6 @@
+// Afín · Configuración de Firebase por plataforma (la genera flutterfire configure).
+// Autor: Antonio Blanca Duarte
+
 // Marcador hasta ejecutar `flutterfire configure`, que sobrescribe este
 // fichero con la configuración real del proyecto de Firebase.
 //

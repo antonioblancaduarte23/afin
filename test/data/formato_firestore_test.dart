@@ -1,3 +1,6 @@
+// Afín · Pruebas de la conversión JSON <-> documentos de Firestore.
+// Autor: Antonio Blanca Duarte
+
 import 'dart:convert';
 import 'dart:io';
 

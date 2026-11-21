@@ -1,3 +1,6 @@
+// Afín · Pruebas del filtro por provincia.
+// Autor: Antonio Blanca Duarte
+
 import 'dart:io';
 
 import 'package:afin/src/data/eleccion_json.dart';

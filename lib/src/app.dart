@@ -1,3 +1,6 @@
+// Afín · Aplicación raíz: tema visual y rutas de navegación (go_router).
+// Autor: Antonio Blanca Duarte
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

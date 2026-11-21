@@ -1,3 +1,6 @@
+// Afín · Importador: valores de la API REST de Firestore y plan de escrituras.
+// Autor: Antonio Blanca Duarte
+
 /// Piezas del importador que no necesitan red: conversión de valores JSON al
 /// formato de la API REST de Firestore y plan de escrituras.
 ///

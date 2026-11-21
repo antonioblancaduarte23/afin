@@ -1,3 +1,6 @@
+// Afín · Conversión entre el JSON de una elección y sus documentos de Firestore.
+// Autor: Antonio Blanca Duarte
+
 /// Correspondencia entre el JSON de una elección y sus documentos en Firestore.
 ///
 /// Es Dart puro (sin Flutter ni Firebase) porque lo usan las dos puntas: el

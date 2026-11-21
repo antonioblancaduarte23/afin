@@ -1,3 +1,6 @@
+// Afín · Pruebas del importador: conversión de valores y plan de escrituras.
+// Autor: Antonio Blanca Duarte
+
 import 'package:afin/src/data/formato_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 

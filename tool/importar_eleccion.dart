@@ -1,3 +1,6 @@
+// Afín · Importador del JSON de una elección a Cloud Firestore.
+// Autor: Antonio Blanca Duarte
+
 /// Importa a Cloud Firestore el JSON de una elección.
 ///
 /// Uso:

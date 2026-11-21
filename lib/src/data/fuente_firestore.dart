@@ -1,3 +1,6 @@
+// Afín · Descarga de elecciones desde Cloud Firestore.
+// Autor: Antonio Blanca Duarte
+
 /// Lectura de elecciones desde Cloud Firestore.
 ///
 /// Solo descarga y recompone el JSON; la validación la hace

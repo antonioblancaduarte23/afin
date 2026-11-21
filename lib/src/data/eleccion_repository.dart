@@ -1,3 +1,6 @@
+// Afín · Interfaz de acceso a elecciones e implementación con los JSON de assets.
+// Autor: Antonio Blanca Duarte
+
 import 'package:flutter/services.dart';
 
 import '../domain/eleccion.dart';

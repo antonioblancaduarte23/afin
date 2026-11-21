@@ -1,3 +1,6 @@
+// Afín · Repositorio Firestore con copia local y respaldo en assets (modo offline).
+// Autor: Antonio Blanca Duarte
+
 /// Repositorio de elecciones con tres niveles: Firestore, copia local y datos
 /// empaquetados en la app.
 ///
