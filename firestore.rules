@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Reglas de seguridad de Cloud Firestore de Afín.
+//
+// - Las elecciones (con sus preguntas, partidos y posturas) son públicas y de
+//   solo lectura: la app no tiene registro de usuarios. Solo el importador
+//   escribe, con la cuenta de servicio, que no pasa por estas reglas.
+// - "contactos" recibe el formulario del portal web: cualquiera puede crear
+//   un mensaje con los campos exactos y tamaños acotados, nadie puede leerlos,
+//   modificarlos ni borrarlos desde fuera (se consultan en la consola).
+// - Todo lo demás está cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /elecciones/{eleccionId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /{subcoleccion}/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    match /contactos/{contactoId} {
+      allow read, update, delete: if false;
+      allow create: if esContactoValido(request.resource.data);
+    }
+
+    function texto(valor, minimo, maximo) {
+      return valor is string && valor.size() >= minimo && valor.size() <= maximo;
+    }
+
+    function esContactoValido(d) {
+      return d.keys().hasOnly(['nombre', 'email', 'motivo', 'mensaje', 'creado'])
+        && d.keys().hasAll(['nombre', 'email', 'motivo', 'mensaje', 'creado'])
+        && texto(d.nombre, 1, 100)
+        && texto(d.email, 3, 200) && d.email.matches('.*@.*')
+        && d.motivo in ['postura', 'duda', 'error', 'otro']
+        && texto(d.mensaje, 10, 3000)
+        && d.creado == request.time;
+    }
+  }
+}
