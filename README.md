@@ -30,16 +30,31 @@ test/                   pruebas unitarias y de widgets
 docs/formato_json.md    formato del JSON por elección
 ```
 
-## Uso
+## Versiones
+
+| Herramienta | Versión |
+|---|---|
+| Flutter | 3.47.8 (canal stable) |
+| Dart | 3.13.7 (incluido en Flutter 3.47.8) |
+
+`pubspec.yaml` exige Dart ≥ 3.13.7 y < 4.0, y Flutter ≥ 3.47.8. La CI usa exactamente Flutter 3.47.8. Con una versión anterior, `flutter pub get` falla; con una posterior dentro de Dart 3.x debería funcionar, aunque no está probado.
+
+## Ejecutar en local
+
+1. Instala Flutter 3.47.8 ([instrucciones](https://docs.flutter.dev/get-started/install); versiones anteriores en [archivo de versiones](https://docs.flutter.dev/release/archive)) y comprueba con `flutter --version` que muestra Flutter 3.47.8 y Dart 3.13.7.
+2. Ejecuta `flutter doctor`. Para la web basta con Chrome. Para Android hace falta Android Studio con el SDK de Android y un emulador o un móvil con la depuración USB activada.
+3. En la carpeta del repositorio:
 
 ```bash
-flutter pub get
-flutter test
-flutter run -d chrome     # web
-flutter run               # Android (emulador o dispositivo)
+flutter pub get            # descarga las dependencias
+flutter test               # pruebas unitarias y de widgets
+flutter run -d chrome      # abre la app en Chrome
+flutter run                # abre la app en el emulador o móvil Android conectado
+flutter build apk          # genera build/app/outputs/flutter-apk/app-release.apk
+flutter build web          # genera la versión web en build/web
 ```
 
-Versión de Flutter usada: 3.47.8 (stable). La CI de GitHub Actions ejecuta formato, análisis y pruebas en cada PR.
+La CI de GitHub Actions ejecuta formato, análisis y pruebas en cada PR.
 
 ## Motor de afinidad
 
