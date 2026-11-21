@@ -1133,28 +1133,30 @@
   {
    "partido": "psoe",
    "pregunta": "q19",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Moción de Vox contra la regularización de 900.000 inmigrantes (votación 6, 12/12/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=12/12/2024",
    "pagina_pdf": null,
-   "nota": "Habla de 'migración ordenada, legal y segura' (p. 92), sin mencionar la regularización de 2026.",
+   "nota": "Valor desde votación (máx. ±1). También votó a favor de tramitar la ILP (09/04/2024); el Gobierno aprobó la regularización en 2026.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20241212/ (votación 6)"
   },
   {
    "partido": "psoe",
    "pregunta": "q20",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Proposición no de Ley del PP para la ejecución efectiva de las órdenes de expulsión de extranjeros sin derecho a permanecer (punto 1) (votación 2, 26/02/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=26/02/2026",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260226/ (votación 2)"
   },
   {
    "partido": "psoe",
@@ -1328,15 +1330,16 @@
   {
    "partido": "pp",
    "pregunta": "q07",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Enmiendas a la totalidad de devolución al Proyecto de Ley de reducción de la jornada ordinaria (Sí = devolver el proyecto) (votación 10, 10/09/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=10/09/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votó devolver el proyecto de 37,5 horas.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250910/ (votación 10)"
   },
   {
    "partido": "pp",
@@ -1458,15 +1461,16 @@
   {
    "partido": "pp",
    "pregunta": "q17",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Moción de ERC sobre una financiación singular para Cataluña (votación 24, 23/04/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=23/04/2024",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20240423/ (votación 24)"
   },
   {
    "partido": "pp",
@@ -1653,15 +1657,16 @@
   {
    "partido": "vox",
    "pregunta": "q05",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Convalidación del Real Decreto-ley 10/2024, gravamen temporal energético para 2025 (votación 2, 22/01/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=22/01/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votar contra prorrogar el gravamen temporal.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250122/ (votación 2)"
   },
   {
    "partido": "vox",
@@ -1679,15 +1684,16 @@
   {
    "partido": "vox",
    "pregunta": "q07",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Enmiendas a la totalidad de devolución al Proyecto de Ley de reducción de la jornada ordinaria (Sí = devolver el proyecto) (votación 10, 10/09/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=10/09/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votó devolver el proyecto de 37,5 horas.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250910/ (votación 10)"
   },
   {
    "partido": "vox",
@@ -1965,15 +1971,16 @@
   {
    "partido": "fa",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "fa",
@@ -2511,15 +2518,16 @@
   {
    "partido": "podemos",
    "pregunta": "q17",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Moción de ERC sobre una financiación singular para Cataluña (votación 24, 23/04/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=23/04/2024",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20240423/ (votación 24)"
   },
   {
    "partido": "podemos",
@@ -2654,28 +2662,30 @@
   {
    "partido": "erc",
    "pregunta": "q01",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Convalidación del Real Decreto-ley 8/2026, de medidas en el alquiler en respuesta a las consecuencias de la Guerra de Irán (votación 3, 28/04/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=28/04/2026",
    "pagina_pdf": null,
-   "nota": "Pide competencias para una LAU catalana (p. 19), sin pronunciarse sobre topes de precio.",
+   "nota": "Valor desde votación (máx. ±1). Medidas de contención del alquiler.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260428/ (votación 3)"
   },
   {
    "partido": "erc",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "erc",
@@ -2888,41 +2898,44 @@
   {
    "partido": "erc",
    "pregunta": "q19",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Moción de Vox contra la regularización de 900.000 inmigrantes (votación 6, 12/12/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=12/12/2024",
    "pagina_pdf": null,
-   "nota": "Solo pide el traspaso de competencias migratorias (p. 14).",
+   "nota": "Valor desde votación (máx. ±1). También votó a favor de tramitar la ILP (09/04/2024).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20241212/ (votación 6)"
   },
   {
    "partido": "erc",
    "pregunta": "q20",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Proposición no de Ley del PP para la ejecución efectiva de las órdenes de expulsión de extranjeros sin derecho a permanecer (punto 1) (votación 2, 26/02/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=26/02/2026",
    "pagina_pdf": null,
-   "nota": "Rechaza los centros de retorno y pide garantías (p. 14); no trata las expulsiones en general.",
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260226/ (votación 2)"
   },
   {
    "partido": "erc",
    "pregunta": "q21",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley del PP para garantizar la aportación de la energía nuclear (votación 1, 17/06/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=17/06/2025",
    "pagina_pdf": null,
-   "nota": "Solo menciona el Fons de Transició Nuclear (p. 31).",
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250617/ (votación 1)"
   },
   {
    "partido": "erc",
@@ -3057,15 +3070,16 @@
   {
    "partido": "junts",
    "pregunta": "q05",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Convalidación del Real Decreto-ley 10/2024, gravamen temporal energético para 2025 (votación 2, 22/01/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=22/01/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votar contra prorrogar el gravamen temporal.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250122/ (votación 2)"
   },
   {
    "partido": "junts",
@@ -3252,15 +3266,16 @@
   {
    "partido": "junts",
    "pregunta": "q20",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Proposición no de Ley del PP para la ejecución efectiva de las órdenes de expulsión de extranjeros sin derecho a permanecer (punto 1) (votación 2, 26/02/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=26/02/2026",
    "pagina_pdf": null,
-   "nota": "Pide asumir las expulsiones «en els casos previstos per la llei» (p. 47); no en todos los casos.",
+   "nota": "Valor desde votación (máx. ±1). Coherente con su programa: expulsiones en los casos previstos por la ley.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260226/ (votación 2)"
   },
   {
    "partido": "junts",
@@ -3343,15 +3358,16 @@
   {
    "partido": "junts",
    "pregunta": "q27",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Proposición no de Ley del PSOE sobre la garantía de las políticas de memoria democrática (votación 4, 23/05/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=23/05/2024",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Apoyo a las políticas de memoria democrática.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20240523/ (votación 4)"
   },
   {
    "partido": "bildu",
@@ -3369,15 +3385,16 @@
   {
    "partido": "bildu",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "bildu",
@@ -3395,15 +3412,16 @@
   {
    "partido": "bildu",
    "pregunta": "q04",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Proposición no de Ley del PP para ajustar el IRPF por la inflación (votación 1, 12/06/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=12/06/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250612/ (votación 1)"
   },
   {
    "partido": "bildu",
@@ -3707,28 +3725,30 @@
   {
    "partido": "pnv",
    "pregunta": "q01",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Toma en consideración de la Proposición de Ley de SUMAR de regulación de los contratos de alquiler por temporada y de habitaciones (votación 1, 17/09/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=17/09/2024",
    "pagina_pdf": null,
-   "nota": "Solo pide regular los alquileres de temporada y turísticos (p. 8), sin hablar de topes.",
+   "nota": "Valor desde votación (máx. ±1). Regular el alquiler de temporada para que no se eluda la ley de vivienda; se abstuvo en el RDL 8/2026.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20240917/ (votación 1)"
   },
   {
    "partido": "pnv",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "pnv",
@@ -3759,15 +3779,16 @@
   {
    "partido": "pnv",
    "pregunta": "q05",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Convalidación del Real Decreto-ley 10/2024, gravamen temporal energético para 2025 (votación 2, 22/01/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=22/01/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votar contra prorrogar el gravamen temporal.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250122/ (votación 2)"
   },
   {
    "partido": "pnv",
@@ -3785,15 +3806,16 @@
   {
    "partido": "pnv",
    "pregunta": "q07",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Enmiendas a la totalidad de devolución al Proyecto de Ley de reducción de la jornada ordinaria (Sí = devolver el proyecto) (votación 10, 10/09/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=10/09/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votó contra devolver el proyecto de 37,5 horas.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250910/ (votación 10)"
   },
   {
    "partido": "pnv",
@@ -3967,15 +3989,16 @@
   {
    "partido": "pnv",
    "pregunta": "q21",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley del PP para garantizar la aportación de la energía nuclear (votación 1, 17/06/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=17/06/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250617/ (votación 1)"
   },
   {
    "partido": "pnv",
@@ -4058,28 +4081,30 @@
   {
    "partido": "bng",
    "pregunta": "q01",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Convalidación del Real Decreto-ley 8/2026, de medidas en el alquiler en respuesta a las consecuencias de la Guerra de Irán (votación 3, 28/04/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=28/04/2026",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Medidas de contención del alquiler.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260428/ (votación 3)"
   },
   {
    "partido": "bng",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "bng",
@@ -4318,15 +4343,16 @@
   {
    "partido": "bng",
    "pregunta": "q21",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley del PP para garantizar la aportación de la energía nuclear (votación 1, 17/06/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=17/06/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250617/ (votación 1)"
   },
   {
    "partido": "bng",
@@ -4409,28 +4435,30 @@
   {
    "partido": "cc",
    "pregunta": "q01",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Convalidación del Real Decreto-ley 8/2026, de medidas en el alquiler en respuesta a las consecuencias de la Guerra de Irán (votación 3, 28/04/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=28/04/2026",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Medidas de contención del alquiler.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260428/ (votación 3)"
   },
   {
    "partido": "cc",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "cc",
@@ -4448,15 +4476,16 @@
   {
    "partido": "cc",
    "pregunta": "q04",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Proposición no de Ley del PP para ajustar el IRPF por la inflación (votación 1, 12/06/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=12/06/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250612/ (votación 1)"
   },
   {
    "partido": "cc",
@@ -4487,15 +4516,16 @@
   {
    "partido": "cc",
    "pregunta": "q07",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Enmiendas a la totalidad de devolución al Proyecto de Ley de reducción de la jornada ordinaria (Sí = devolver el proyecto) (votación 10, 10/09/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=10/09/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Votó contra devolver el proyecto de 37,5 horas.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250910/ (votación 10)"
   },
   {
    "partido": "cc",
@@ -4513,15 +4543,16 @@
   {
    "partido": "cc",
    "pregunta": "q09",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": 1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Convalidación del Real Decreto-ley 3/2026, de revalorización de las pensiones públicas (votación 23, 26/02/2026)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=26/02/2026",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20260226/ (votación 23)"
   },
   {
    "partido": "cc",
@@ -4669,15 +4700,16 @@
   {
    "partido": "cc",
    "pregunta": "q21",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley del PP para garantizar la aportación de la energía nuclear (votación 1, 17/06/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=17/06/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250617/ (votación 1)"
   },
   {
    "partido": "cc",
@@ -4747,15 +4779,16 @@
   {
    "partido": "cc",
    "pregunta": "q27",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto Sí mayoritario del partido en: Proposición no de Ley del PSOE sobre la garantía de las políticas de memoria democrática (votación 4, 23/05/2024)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=23/05/2024",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1). Apoyo a las políticas de memoria democrática.",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20240523/ (votación 4)"
   },
   {
    "partido": "compromis",
@@ -4773,15 +4806,16 @@
   {
    "partido": "compromis",
    "pregunta": "q02",
-   "valor": null,
-   "sin_postura_clara": true,
-   "fuente_tipo": "sin_fuente",
-   "cita": null,
-   "url": null,
+   "valor": -1,
+   "sin_postura_clara": false,
+   "fuente_tipo": "votacion_congreso_xv",
+   "cita": "Voto No mayoritario del partido en: Toma en consideración de la Proposición de Ley de Junts de medidas urgentes contra la ocupación ilegal de inmuebles (votación 1, 18/03/2025)",
+   "url": "https://www.congreso.es/es/opendata/votaciones?targetLegislatura=XV&targetDate=18/03/2025",
    "pagina_pdf": null,
-   "nota": null,
+   "nota": "Valor desde votación (máx. ±1).",
    "discrepancia": null,
-   "revisar_con_votaciones": true
+   "revisar_con_votaciones": false,
+   "archivo_local": "votaciones_xv/json/20250318/ (votación 1)"
   },
   {
    "partido": "compromis",
@@ -5120,12 +5154,13 @@
   "discrepancia": "texto si programa y voto se contradicen, si no null"
  },
  "metodologia": {
-  "fuentes": "1) Programa electoral del 29N 2026 (cita literal en su idioma original y página del PDF). 2) Pendiente: si el programa no se pronuncia, votación en el Pleno del Congreso de la XV legislatura (datos abiertos de congreso.es), con valor máximo ±1. Si programa y voto se contradicen, prevalece el programa y se anota en 'discrepancia'.",
+  "fuentes": "1) Programa electoral del 29N 2026 (cita literal en su idioma original y página del PDF). 2) Si el programa no se pronuncia, votación en el Pleno del Congreso de la XV legislatura (datos abiertos de congreso.es), con valor máximo ±1. Si programa y voto se contradicen, prevalece el programa y se anota en 'discrepancia'.",
   "codificacion": "+2/-2: compromiso explícito con la afirmación o contra ella. ±1: apoyo parcial, condicionado o implícito (p. ej. rebaja del IRPF solo a rentas bajas). 0: posición intermedia explícita. null: no se pronuncia o es ambiguo.",
   "pagina_pdf": "Número de página del fichero PDF (no el número impreso), igual que el ancla #page= de la URL.",
   "verificacion": "Todas las citas se comprobaron automáticamente contra el texto extraído del PDF en la página indicada (o la siguiente, si la cita cruza el salto de página).",
   "partidos": "Partidos con diputados en la XV legislatura (incluido el Grupo Mixto) que concurren al 29N, o sucesores directos (Frente Amplio por Sumar). Decisión de Antonio del 21/11/2026.",
   "programas": "Junts: copia del programa en tualcentre.cat (no está en junts.cat). Compromís: versión de frontvalencia.org (57 págs.).",
-  "pregunta_q19": "Reformulada para el 29N (decisión de Antonio, 21/11/2026): la regularización extraordinaria ya se aprobó por real decreto en abril de 2026. En el 23J se mantiene la redacción original."
+  "pregunta_q19": "Reformulada para el 29N (decisión de Antonio, 21/11/2026): la regularización extraordinaria ya se aprobó por real decreto en abril de 2026. En el 23J se mantiene la redacción original.",
+  "votaciones": "Votaciones del Pleno de la XV (2.175, descargadas de los datos abiertos del Congreso el 21/11/2026; script datos/votaciones_xv/descargar_xv.py en el Mac). Voto mayoritario de los diputados del partido; abstención o voto dividido = sin dirección. Partidos del Grupo Mixto por diputado: Podemos (Belarra, Sánchez Serna, Velarde, Santana, Verstrynge), BNG (Rego), CC (Valido), Compromís (Micó, también mientras estuvo en Sumar). Solo se usan votaciones cuyo objeto coincide claramente con la afirmación; se descartan mociones de contenido mixto y convenios. Valor máximo ±1."
  }
 }
