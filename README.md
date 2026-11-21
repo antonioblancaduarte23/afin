@@ -28,6 +28,9 @@ lib/
 assets/elecciones/      un JSON por elección
 test/                   pruebas unitarias y de widgets
 docs/formato_json.md    formato del JSON por elección
+docs/identidad_visual.md  logotipo, colores y tipografía
+portal/                 portal web estático (inicio, qué ofrecemos, quiénes somos, contacto, descarga)
+scripts/build_hosting.sh  junta portal y app web en build/hosting/ para Firebase Hosting
 ```
 
 ## Uso
@@ -69,3 +72,14 @@ Cada elección es un JSON autocontenido (formato en [docs/formato_json.md](docs/
 - [ ] Firebase (Firestore + Hosting) e importador a Firestore: requiere crear el proyecto con la cuenta de Google del autor.
 - [x] Pantallas: inicio (elección y provincia), cuestionario, resultados y ficha de partido, con progreso guardado en el dispositivo.
 - [ ] Datos del 29-N de 2026.
+
+## Portal web y Firebase Hosting
+
+El portal es HTML, CSS y JavaScript sin dependencias ni paso de compilación. Se publica en la raíz del sitio y la app web en `/app/`:
+
+```bash
+scripts/build_hosting.sh --apk   # compila APK y web y prepara build/hosting/
+firebase deploy --only hosting
+```
+
+Para verlo en local sin Firebase: `cd portal && python3 -m http.server`. El formulario de contacto guarda los mensajes en la colección `contactos` de Firestore; se activa al rellenar `portal/js/firebase-config.js`.
