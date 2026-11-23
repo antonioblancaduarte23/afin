@@ -132,8 +132,7 @@ void main() {
       expect(en('08'), containsAll(['erc', 'junts', 'fa']));
     });
 
-    test('candidaturas: en Canarias va UPC en lugar de Frente Amplio y Podemos',
-        () {
+    test('candidaturas: en Canarias va UPC y no FA ni Podemos', () {
       Set<String> en(String c) =>
           partidosEnProvincia(e, c).map((p) => p.id).toSet();
       for (final c in ['35', '38']) {
