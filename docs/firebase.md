@@ -28,7 +28,7 @@ Las posturas van dentro del documento de su partido: cargar la elección de 2023
 2. Sin conexión, o si Firestore tarda más de 8 s, usa la copia guardada.
 3. Si nunca se ha descargado, usa el JSON empaquetado en `assets/`.
 
-Si Firebase no está configurado (`lib/firebase_options.dart` es el marcador), `main.dart` usa solo los assets.
+Si Firebase no arranca (por ejemplo, en una plataforma sin configurar), `main.dart` usa solo los assets.
 
 ## Importar una elección
 
@@ -52,4 +52,3 @@ El importador valida con las mismas reglas que la app, calcula la versión (SHA-
 - **Secreto:** la clave de la cuenta de servicio (`*firebase-adminsdk*.json`). Nunca en el repositorio ni en el chat; `.gitignore` la excluye.
 - **No secreto:** `lib/firebase_options.dart` (apiKey, appId, projectId). Identifica el proyecto ante Google y va en el código de cualquier app; lo que protege los datos son las reglas de seguridad.
 
-> Nota: `flutterfire configure` sobrescribe `lib/firebase_options.dart`; hay que volver a poner la cabecera de autor después.
