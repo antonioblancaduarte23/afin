@@ -11,7 +11,7 @@ Proyecto Integrado del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM)
 | Motor de afinidad, modelo de datos, validación del JSON y filtro por provincia, con pruebas | Hecho |
 | Pantallas: inicio (elección y provincia), cuestionario, resultados y ficha de partido; progreso guardado en el dispositivo | Hecho |
 | Datos del 23-J de 2023: 14 partidos, 27 preguntas, 231 de 378 posturas con fuente | Hecho |
-| Datos del 29-N de 2026: 12 partidos, 27 preguntas, 227 de 324 posturas con fuente | Hecho |
+| Datos del 29-N de 2026: 13 partidos, 27 preguntas, 247 de 351 posturas con fuente | Hecho |
 | Portal web (inicio, qué ofrecemos, quiénes somos, contacto, descarga, privacidad) | Hecho |
 | Firebase (Firestore + Hosting) e importador JSON → Firestore | **Pendiente**: en una rama aparte, a la espera de crear el proyecto de Firebase con la cuenta de Google del autor |
 | APK firmado, diseño en Figma, manuales y presentación | Pendiente |
@@ -127,12 +127,14 @@ Cada elección es un JSON autocontenido (formato en [docs/formato_json.md](docs/
 
 Si programa y voto se contradicen, prevalece el programa y la contradicción se anota en el campo `discrepancia`.
 
+Coaliciones nuevas: Unidad del Pueblo Canario (UPC: NC-BC, Podemos, IU y Sumar) entra en el 29-N porque integra a partidos con diputados en la XV. Como no tuvo grupo propio, su voto se toma de sus socios con escaño (diputados de Podemos y Grupo Sumar) y solo cuando coinciden. Teruel Existe no entra en el 29-N: no tuvo diputados en la XV (sí en la XIV, por eso está en el 23-J).
+
 Codificación: ±2 compromiso explícito; ±1 apoyo o rechazo parcial, condicionado o implícito; 0 posición intermedia explícita; `null` no se pronuncia o es ambiguo.
 
 | Elección | Partidos | Posturas con fuente | De programa | De votaciones |
 |---|---|---|---|---|
 | 23-J 2023 | 14 | 231 / 378 | 171 (programas 2023) | 60 (XIV legislatura) |
-| 29-N 2026 | 12 | 227 / 324 | 193 (programas 2026) | 34 (XV legislatura) |
+| 29-N 2026 | 13 | 247 / 351 | 210 (programas 2026) | 37 (XV legislatura) |
 
 Las 27 preguntas son las mismas en las dos elecciones salvo la q19 (regularización de inmigrantes), que en el 29-N se reformuló porque la regularización extraordinaria ya se aprobó en 2026.
 
