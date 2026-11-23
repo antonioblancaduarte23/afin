@@ -109,10 +109,10 @@ void main() {
     late Eleccion e;
     setUpAll(() => e = eleccionDesdeJson(_json2026()));
 
-    test('se carga sin errores con 12 partidos y 27 preguntas', () {
-      expect(e.partidos, hasLength(12));
+    test('se carga sin errores con 13 partidos y 27 preguntas', () {
+      expect(e.partidos, hasLength(13));
       expect(e.preguntas, hasLength(27));
-      expect(e.posturas, hasLength(12 * 27));
+      expect(e.posturas, hasLength(13 * 27));
     });
 
     test('toda postura con valor tiene fuente', () {
@@ -130,6 +130,18 @@ void main() {
       expect(en('31'), containsAll(['bildu', 'pp']));
       expect(en('31'), isNot(contains('erc')));
       expect(en('08'), containsAll(['erc', 'junts', 'fa']));
+    });
+
+    test('candidaturas: en Canarias va UPC y no FA ni Podemos', () {
+      Set<String> en(String c) =>
+          partidosEnProvincia(e, c).map((p) => p.id).toSet();
+      for (final c in ['35', '38']) {
+        expect(en(c), containsAll(['upc', 'cc', 'psoe', 'pp']));
+        expect(en(c), isNot(contains('fa')));
+        expect(en(c), isNot(contains('podemos')));
+      }
+      expect(en('28'), isNot(contains('upc')));
+      expect(en('44'), isNot(contains('existe')));
     });
   });
 
