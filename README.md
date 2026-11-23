@@ -1,55 +1,109 @@
 # Afín
 
-Herramienta de orientación del voto para las elecciones al Congreso de los Diputados. El usuario elige elección y provincia, responde a unas 25 afirmaciones en una escala de 5 puntos y obtiene su afinidad con cada partido que se presenta en su circunscripción, con la fuente de cada postura.
+Herramienta de orientación del voto para las elecciones al Congreso de los Diputados. El usuario elige elección y provincia, responde a 27 afirmaciones en una escala de 5 puntos (puede saltar las que quiera y marcar las que le importan más) y obtiene su afinidad con cada partido que se presenta en su circunscripción, con la fuente de cada postura y un aviso de fiabilidad. No requiere registro.
 
-Trabajo Fin de Grado. Elección de validación: generales del 23-J de 2023. Caso real: generales del 29-N de 2026.
+Proyecto Integrado del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM), IES Portada Alta. Caso real: elecciones generales del 29-N de 2026. Elección de ejemplo y validación: generales del 23-J de 2023.
+
+## Estado
+
+| Parte | Estado |
+|---|---|
+| Motor de afinidad, modelo de datos, validación del JSON y filtro por provincia, con pruebas | Hecho |
+| Pantallas: inicio (elección y provincia), cuestionario, resultados y ficha de partido; progreso guardado en el dispositivo | Hecho |
+| Datos del 23-J de 2023: 14 partidos, 27 preguntas, 231 de 378 posturas con fuente | Hecho |
+| Datos del 29-N de 2026: 12 partidos, 27 preguntas, 227 de 324 posturas con fuente | Hecho |
+| Portal web (inicio, qué ofrecemos, quiénes somos, contacto, descarga, privacidad) | Hecho |
+| Firebase (Firestore + Hosting) e importador JSON → Firestore | **Pendiente**: en una rama aparte, a la espera de crear el proyecto de Firebase con la cuenta de Google del autor |
+| APK firmado, diseño en Figma, manuales y presentación | Pendiente |
+
+Mientras no exista el proyecto de Firebase, la app lee los datos de los JSON empaquetados en `assets/elecciones/` y el formulario de contacto del portal valida pero no envía.
 
 ## Stack
 
-Flutter/Dart (Android y web), Riverpod, go_router, shared_preferences, Firebase (Cloud Firestore y Hosting), flutter_test. Diseño en Figma.
+Flutter/Dart (Android y web), Riverpod, go_router, shared_preferences, Firebase (Cloud Firestore y Hosting), flutter_test. Diseño en Figma. Control de versiones con Git/GitHub. iOS queda como mejora futura.
 
-## Estructura
+## Versiones
+
+| Herramienta | Versión |
+|---|---|
+| Flutter | 3.47.8 (canal stable) |
+| Dart | 3.13.7 (incluido en Flutter 3.47.8) |
+
+`pubspec.yaml` exige Dart ≥ 3.13.7 y < 4.0, y Flutter ≥ 3.47.8. La CI usa exactamente Flutter 3.47.8. Con una versión anterior, `flutter pub get` falla; con una posterior dentro de Dart 3.x debería funcionar, aunque no está probado.
+
+## Instalar y ejecutar
+
+1. Instala Flutter 3.47.8 ([instrucciones](https://docs.flutter.dev/get-started/install); versiones anteriores en el [archivo de versiones](https://docs.flutter.dev/release/archive)) y comprueba con `flutter --version` que muestra Flutter 3.47.8 y Dart 3.13.7.
+2. Ejecuta `flutter doctor`. Para la web basta con Chrome. Para Android hace falta Android Studio con el SDK de Android y un emulador o un móvil con la depuración USB activada.
+3. En la carpeta del repositorio:
+
+```bash
+flutter pub get            # descarga las dependencias
+flutter run -d chrome      # abre la app en Chrome
+flutter run                # abre la app en el emulador o móvil Android conectado
+flutter build apk          # genera build/app/outputs/flutter-apk/app-release.apk
+flutter build web          # genera la versión web en build/web
+```
+
+No hace falta configurar nada más: los datos de las dos elecciones van dentro de la app.
+
+## Pruebas
+
+```bash
+flutter test                                    # todas las pruebas
+flutter test test/domain/afinidad_test.dart     # solo el motor de afinidad
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+```
+
+| Fichero | Qué prueba |
+|---|---|
+| `test/domain/afinidad_test.dart` | motor de afinidad y niveles de fiabilidad |
+| `test/domain/filtro_provincia_test.dart` | partidos que se presentan en cada provincia |
+| `test/data/eleccion_json_test.dart` | lectura y validación del JSON, incluidos los dos ficheros reales |
+| `test/progreso_test.dart` | guardado y recuperación del progreso del usuario |
+| `test/widget_test.dart` | pantallas: inicio, cuestionario (saltar, importante), resultados, ficha y aviso global |
+
+La CI de GitHub Actions (`.github/workflows/ci.yml`) ejecuta formato, análisis y pruebas en cada push a `main` y en cada PR.
+
+## Estructura del repositorio
 
 ```
 lib/
-  main.dart
+  main.dart               arranque: shared_preferences + ProviderScope
   src/
-    domain/             Dart puro, sin Flutter ni Firebase
-      eleccion.dart       modelo: elección, circunscripciones, partidos, preguntas, posturas
-      afinidad.dart       motor de cálculo y aviso de fiabilidad
-      filtro_provincia.dart
+    domain/               Dart puro, sin Flutter ni Firebase
+      eleccion.dart         modelo: elección, circunscripciones, partidos, preguntas, posturas
+      afinidad.dart         motor de cálculo y aviso de fiabilidad
+      filtro_provincia.dart partidos que se presentan en una provincia
     data/
-      eleccion_json.dart  lectura y validación del JSON de una elección
+      eleccion_json.dart    lectura y validación del JSON de una elección
       eleccion_repository.dart  origen de datos (hoy assets; después Firestore)
-    providers.dart      providers de Riverpod
-    app.dart            MaterialApp + go_router
-    progreso.dart       estado del usuario, guardado con shared_preferences
-    ui/                 pantallas: inicio, cuestionario, resultados, ficha de partido
-assets/elecciones/      un JSON por elección
-test/                   pruebas unitarias y de widgets
-docs/formato_json.md    formato del JSON por elección
+    providers.dart        providers de Riverpod
+    progreso.dart         estado del usuario, guardado con shared_preferences
+    app.dart              MaterialApp + rutas de go_router
+    ui/                   pantallas: inicio, cuestionario, resultados, ficha de partido
+assets/elecciones/
+  generales_2023.json     23-J 2023 (ejemplo)
+  generales_2026.json     29-N 2026
+test/                     pruebas unitarias y de widgets
+docs/
+  formato_json.md         formato del JSON por elección
+  identidad_visual.md     logotipo, colores y tipografía
+portal/                   portal web estático
+scripts/build_hosting.sh  junta portal y app web en build/hosting/ para Firebase Hosting
+android/, web/            proyectos de plataforma generados por Flutter
 ```
-
-## Uso
-
-```bash
-flutter pub get
-flutter test
-flutter run -d chrome     # web
-flutter run               # Android (emulador o dispositivo)
-```
-
-Versión de Flutter usada: 3.47.8 (stable). La CI de GitHub Actions ejecuta formato, análisis y pruebas en cada PR.
 
 ## Motor de afinidad
 
 - Respuestas y posturas de -2 (muy en contra) a +2 (muy a favor).
-- Coincidencia por pregunta: `1 - |usuario - partido| / 4`.
+- Coincidencia por pregunta: `1 - |usuario - partido| / 4`, entre 0 y 1.
 - Una pregunta marcada como importante pesa el doble.
 - Se excluyen las preguntas saltadas y las posturas «sin postura clara» (`null`), que no equivalen a 0.
-- Afinidad = media ponderada. Si no hay ninguna pregunta en común, la afinidad es `null` y el partido va al final del ranking.
+- Afinidad = media ponderada de las coincidencias incluidas. Si no hay ninguna pregunta en común, la afinidad es `null` y el partido va al final del ranking.
 
-Aviso de fiabilidad (umbrales en `ConfigFiabilidad`, pendientes de justificar en la memoria):
+Aviso de fiabilidad por partido (umbrales en `ConfigFiabilidad`, `lib/src/domain/afinidad.dart`):
 
 | Nivel | Condición |
 |---|---|
@@ -57,15 +111,50 @@ Aviso de fiabilidad (umbrales en `ConfigFiabilidad`, pendientes de justificar en
 | Media | entre el 50 % y el 75 % de las respondidas |
 | Alta | 75 % o más |
 
-Además, si el usuario responde menos de 10 preguntas se marca el resultado global como poco fiable.
+Además, si el usuario responde menos de 10 preguntas, el resultado global se marca como poco fiable.
 
-## Datos
+## Datos y metodología
 
-Cada elección es un JSON autocontenido (formato en [docs/formato_json.md](docs/formato_json.md)). El cargador valida la integridad: referencias, rango de valores, una postura por partido y pregunta, y fuente obligatoria para toda postura con valor. Un JSON que no pasa la validación no se carga.
+Cada elección es un JSON autocontenido (formato en [docs/formato_json.md](docs/formato_json.md)) que incluye su propia metodología en la clave `metodologia`. El cargador valida la integridad: ids únicos, referencias, rango de valores, una postura por partido y pregunta, y fuente obligatoria para toda postura con valor. Un JSON que no pasa la validación no se carga.
 
-## Estado
+**Partidos.** Los que tuvieron diputados en la legislatura anterior (incluido el Grupo Mixto) y concurren a la elección, o sus sucesores directos. Las candidaturas salen del BOE. Los excluidos y el motivo de cada exclusión constan en la clave `excluidos` del JSON.
 
-- [x] Esqueleto, motor de afinidad, modelo de datos y filtro por provincia, con pruebas.
-- [ ] Firebase (Firestore + Hosting) e importador a Firestore: requiere crear el proyecto con la cuenta de Google del autor.
-- [x] Pantallas: inicio (elección y provincia), cuestionario, resultados y ficha de partido, con progreso guardado en el dispositivo.
-- [ ] Datos del 29-N de 2026.
+**Posturas.** Por orden de prioridad:
+
+1. Programa electoral de la elección, con cita literal y página del PDF. En el 29-N, todas las citas se comprobaron automáticamente contra el texto del PDF.
+2. Si el programa no se pronuncia, voto mayoritario de los diputados del partido en el Pleno del Congreso de la legislatura anterior (datos abiertos de congreso.es), con un valor máximo de ±1. La abstención o el voto dividido cuentan como sin postura.
+3. Si no hay ninguna de las dos, la postura queda como «sin postura clara» y no entra en el cálculo.
+
+Si programa y voto se contradicen, prevalece el programa y la contradicción se anota en el campo `discrepancia`.
+
+Codificación: ±2 compromiso explícito; ±1 apoyo o rechazo parcial, condicionado o implícito; 0 posición intermedia explícita; `null` no se pronuncia o es ambiguo.
+
+| Elección | Partidos | Posturas con fuente | De programa | De votaciones |
+|---|---|---|---|---|
+| 23-J 2023 | 14 | 231 / 378 | 171 (programas 2023) | 60 (XIV legislatura) |
+| 29-N 2026 | 12 | 227 / 324 | 193 (programas 2026) | 34 (XV legislatura) |
+
+Las 27 preguntas son las mismas en las dos elecciones salvo la q19 (regularización de inmigrantes), que en el 29-N se reformuló porque la regularización extraordinaria ya se aprobó en 2026.
+
+Cobertura baja: con 27 preguntas, los partidos con pocas posturas con fuente tendrán a menudo fiabilidad baja. En el 29-N son CC (10), EAJ-PNV (14) y Junts (16); en el 23-J, CUP-PR (6) y CC (10).
+
+## Portal web y Firebase Hosting
+
+El portal es HTML, CSS y JavaScript sin dependencias ni paso de compilación. Para verlo en local:
+
+```bash
+cd portal && python3 -m http.server
+```
+
+Cuando exista el proyecto de Firebase, el portal se publicará en la raíz del sitio y la app web en `/app/`:
+
+```bash
+scripts/build_hosting.sh --apk   # compila APK y web y prepara build/hosting/
+firebase deploy --only hosting
+```
+
+El formulario de contacto guardará los mensajes en Firestore cuando se rellene `portal/js/firebase-config.js`; hasta entonces, valida pero no envía.
+
+## Autor
+
+Antonio Blanca Duarte. Proyecto Integrado del ciclo de DAM, IES Portada Alta.

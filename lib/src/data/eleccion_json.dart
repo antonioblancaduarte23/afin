@@ -191,10 +191,14 @@ List<String> validarEleccion(Eleccion e) {
   return errores;
 }
 
+/// Acepta el tipo con o sin sufijo de año o legislatura: `programa_2026`,
+/// `votacion_congreso_xv`... Así una convocatoria nueva no exige tocar código.
 TipoFuente? _tipoFuente(Object? v) => switch (v) {
-  'programa_2023' || 'programa' => TipoFuente.programa,
-  'votacion_congreso_xiv' || 'votacion_congreso' => TipoFuente.votacionCongreso,
   'sin_fuente' => TipoFuente.sinFuente,
+  final String s when RegExp(r'^programa(_\d{4})?$').hasMatch(s) =>
+    TipoFuente.programa,
+  final String s when RegExp(r'^votacion_congreso(_[xvil]+)?$').hasMatch(s) =>
+    TipoFuente.votacionCongreso,
   _ => null,
 };
 
