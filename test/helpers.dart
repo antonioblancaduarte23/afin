@@ -1,3 +1,6 @@
+// Afín · Utilidades comunes de las pruebas.
+// Autor: Antonio Blanca Duarte
+
 import 'dart:convert';
 import 'dart:io';
 

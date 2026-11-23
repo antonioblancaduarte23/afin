@@ -1,3 +1,6 @@
+// Afín · Pruebas de la lectura y validación del JSON de elecciones.
+// Autor: Antonio Blanca Duarte
+
 import 'dart:convert';
 import 'dart:io';
 

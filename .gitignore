@@ -56,3 +56,5 @@ app.*.map.json
 service-account*.json
 firebase-debug.log
 .firebase/
+*firebase-adminsdk*.json
+/secretos/

@@ -1,3 +1,6 @@
+// Afín · Motor de cálculo de afinidad y fiabilidad por partido.
+// Autor: Antonio Blanca Duarte
+
 /// Motor de cálculo de afinidad. Dart puro: no depende de Flutter ni de Firebase.
 ///
 /// Reglas (anteproyecto, apartado 3):

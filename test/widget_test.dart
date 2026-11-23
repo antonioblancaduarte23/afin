@@ -1,3 +1,6 @@
+// Afín · Pruebas de las pantallas (recorrido completo).
+// Autor: Antonio Blanca Duarte
+
 import 'package:afin/src/domain/afinidad.dart';
 import 'package:afin/src/progreso.dart';
 import 'package:flutter/material.dart';

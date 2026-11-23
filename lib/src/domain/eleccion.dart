@@ -1,3 +1,6 @@
+// Afín · Modelo de datos de una elección (partidos, preguntas, posturas).
+// Autor: Antonio Blanca Duarte
+
 /// Modelo de datos de una elección, independiente de Flutter y de Firebase.
 ///
 /// Refleja el formato del JSON por elección (ver `docs/formato_json.md`).

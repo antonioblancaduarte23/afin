@@ -1,3 +1,6 @@
+// Afín · Pruebas del guardado del progreso del usuario.
+// Autor: Antonio Blanca Duarte
+
 import 'package:afin/src/domain/afinidad.dart';
 import 'package:afin/src/progreso.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

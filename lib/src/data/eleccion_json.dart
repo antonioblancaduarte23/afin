@@ -1,3 +1,6 @@
+// Afín · Lectura y validación del JSON de una elección.
+// Autor: Antonio Blanca Duarte
+
 /// Lectura y validación del JSON de una elección (un fichero por elección).
 ///
 /// El mismo código sirve para la app (que lo lee desde assets y, más adelante,

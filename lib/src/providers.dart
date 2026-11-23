@@ -1,3 +1,6 @@
+// Afín · Proveedores de Riverpod que conectan datos, motor y pantallas.
+// Autor: Antonio Blanca Duarte
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'data/eleccion_repository.dart';

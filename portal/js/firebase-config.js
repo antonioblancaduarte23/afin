@@ -4,13 +4,10 @@
  *
  * Estos valores son públicos por diseño (identifican el proyecto, no dan
  * permisos); la seguridad la dan las reglas de Firestore.
- * Mientras valga null, el formulario valida pero no envía.
  */
-export const firebaseConfig = null;
-// Ejemplo, cuando exista el proyecto:
-// export const firebaseConfig = {
-//   apiKey: '...',
-//   authDomain: 'afin-xxxx.firebaseapp.com',
-//   projectId: 'afin-xxxx',
-//   appId: '...',
-// };
+export const firebaseConfig = {
+  apiKey: 'AIzaSyAO6Oj7liwY8VmCQ14iGB-zDJh0q-TOLHY',
+  authDomain: 'afin-c5da7.firebaseapp.com',
+  projectId: 'afin-c5da7',
+  appId: '1:78853392211:web:7bf48a72b20b0735c303a6',
+};

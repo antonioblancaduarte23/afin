@@ -1,3 +1,6 @@
+// Afín · Filtro de partidos que se presentan en la provincia del usuario.
+// Autor: Antonio Blanca Duarte
+
 import 'eleccion.dart';
 
 /// Partidos incluidos que el usuario puede votar en su provincia, en el orden

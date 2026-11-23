@@ -1,3 +1,6 @@
+// Afín · Interfaz de acceso a elecciones e implementación con los JSON de assets.
+// Autor: Antonio Blanca Duarte
+
 import 'package:flutter/services.dart';
 
 import '../domain/eleccion.dart';
@@ -11,9 +14,10 @@ class EleccionDisponible {
   final String nombre;
 }
 
-/// Origen de los datos electorales. Hoy, los JSON empaquetados en assets;
-/// cuando exista el proyecto de Firebase, una implementación con Firestore
-/// (y caché local) sustituirá a esta sin tocar la interfaz.
+/// Origen de los datos electorales. Implementaciones: [AssetEleccionRepository]
+/// (JSON empaquetados en la app) y `EleccionRepositoryConCache` (Firestore con
+/// copia local y los assets como respaldo). La interfaz de usuario solo conoce
+/// esta interfaz.
 abstract interface class EleccionRepository {
   Future<List<EleccionDisponible>> disponibles();
   Future<Eleccion> cargar(String id);
