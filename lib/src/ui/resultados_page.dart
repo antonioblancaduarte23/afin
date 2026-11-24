@@ -94,6 +94,14 @@ class ResultadosPage extends ConsumerWidget {
                     'partido para ver la comparativa y las fuentes.',
                     style: texto.bodySmall,
                   ),
+                  if (eleccion.preguntasDescartadas.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      key: const Key('descartadas'),
+                      _textoDescartadas(eleccion.preguntasDescartadas.length),
+                      style: texto.bodySmall,
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   OutlinedButton(
                     onPressed: () {
@@ -168,3 +176,11 @@ class _FilaPartido extends StatelessWidget {
     );
   }
 }
+
+String _textoDescartadas(int n) => n == 1
+    ? 'Se ha quitado 1 afirmación del cuestionario porque todos los '
+          'partidos con postura opinaban exactamente lo mismo, así que no '
+          'ayudaba a diferenciarlos.'
+    : 'Se han quitado $n afirmaciones del cuestionario porque todos los '
+          'partidos con postura opinaban exactamente lo mismo, así que no '
+          'ayudaban a diferenciarlos.';

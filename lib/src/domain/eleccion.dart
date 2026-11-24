@@ -22,6 +22,7 @@ class Eleccion {
     required this.partidos,
     required this.preguntas,
     required this.posturas,
+    this.preguntasDescartadas = const [],
   });
 
   final String id;
@@ -32,6 +33,10 @@ class Eleccion {
   final List<Partido> partidos;
   final List<Pregunta> preguntas;
   final List<Postura> posturas;
+
+  /// Preguntas del fichero que no se usan porque no diferencian a los partidos
+  /// (ver `preguntas_descartadas.dart`). No están en [preguntas].
+  final List<Pregunta> preguntasDescartadas;
 
   /// Posturas indexadas por partido y pregunta: `[partidoId][preguntaId]`.
   Map<String, Map<String, Postura>> get posturasPorPartido {

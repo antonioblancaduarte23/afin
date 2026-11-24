@@ -11,7 +11,7 @@ import 'helpers.dart';
 Progreso _todasMuyDeAcuerdo(String provincia) => Progreso(
   eleccionId: eleccion2023.id,
   codigoIne: provincia,
-  indice: 26,
+  indice: 25,
   respuestas: {
     for (final q in eleccion2023.preguntas) q.id: const Respuesta(valor: 2),
   },
@@ -42,7 +42,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('empezar')));
       await tester.pumpAndSettle();
-      expect(find.text('Pregunta 1 de 27'), findsOneWidget);
+      expect(find.text('Pregunta 1 de 26'), findsOneWidget);
     });
 
     testWidgets('con progreso guardado ofrece continuar', (tester) async {
@@ -57,7 +57,7 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('continuar')));
       await tester.pumpAndSettle();
-      expect(find.text('Pregunta 5 de 27'), findsOneWidget);
+      expect(find.text('Pregunta 5 de 26'), findsOneWidget);
     });
   });
 
@@ -75,26 +75,26 @@ void main() {
             : find.byKey(const Key('continuar')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Pregunta 1 de 27'), findsOneWidget);
+      expect(find.text('Pregunta 1 de 26'), findsOneWidget);
 
       // Marcar importante y responder: avanza a la siguiente.
       await tester.tap(find.byKey(const Key('importante')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('opcion_-1')));
       await tester.pumpAndSettle();
-      expect(find.text('Pregunta 2 de 27'), findsOneWidget);
+      expect(find.text('Pregunta 2 de 26'), findsOneWidget);
 
       // Saltar la segunda.
       await tester.tap(find.byKey(const Key('saltar')));
       await tester.pumpAndSettle();
-      expect(find.text('Pregunta 3 de 27'), findsOneWidget);
+      expect(find.text('Pregunta 3 de 26'), findsOneWidget);
 
       // Volver dos veces conserva la respuesta de la primera.
       await tester.tap(find.byKey(const Key('atras')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('atras')));
       await tester.pumpAndSettle();
-      expect(find.text('Pregunta 1 de 27'), findsOneWidget);
+      expect(find.text('Pregunta 1 de 26'), findsOneWidget);
       expect(find.byIcon(Icons.check), findsOneWidget);
 
       final p = guardado(prefs);
@@ -117,6 +117,11 @@ void main() {
 
       expect(find.text('Tus resultados'), findsOneWidget);
       expect(find.byKey(const Key('aviso_pocas')), findsNothing);
+      // La q23 del 23-J no diferencia (todos +1) y la app lo explica.
+      expect(
+        find.byKey(const Key('descartadas'), skipOffstage: false),
+        findsOneWidget,
+      );
       for (final id in ['psoe', 'pp', 'vox', 'sumar', 'erc', 'junts', 'cup']) {
         expect(find.byKey(Key('partido_$id')), findsOneWidget, reason: id);
       }
