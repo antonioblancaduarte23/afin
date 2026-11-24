@@ -7,6 +7,7 @@ import 'data/eleccion_repository.dart';
 import 'domain/afinidad.dart';
 import 'domain/eleccion.dart';
 import 'domain/filtro_provincia.dart';
+import 'domain/preguntas_descartadas.dart';
 import 'progreso.dart';
 
 final eleccionRepositoryProvider = Provider<EleccionRepository>(
@@ -17,8 +18,13 @@ final eleccionesDisponiblesProvider = FutureProvider<List<EleccionDisponible>>(
   (ref) => ref.watch(eleccionRepositoryProvider).disponibles(),
 );
 
+/// Elección lista para el cuestionario: se descartan las preguntas en las que
+/// todos los partidos coinciden (anteproyecto, §7). El fichero y Firestore
+/// conservan todas, para que la decisión quede documentada.
 final eleccionProvider = FutureProvider.family<Eleccion, String>(
-  (ref, id) => ref.watch(eleccionRepositoryProvider).cargar(id),
+  (ref, id) async => descartarPreguntasSinDiferencia(
+    await ref.watch(eleccionRepositoryProvider).cargar(id),
+  ),
 );
 
 /// Partidos de la elección [EleccionProvincia.eleccionId] que se presentan en

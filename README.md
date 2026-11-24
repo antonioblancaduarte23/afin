@@ -1,6 +1,6 @@
 # Afín
 
-Herramienta de orientación del voto para las elecciones al Congreso de los Diputados. El usuario elige elección y provincia, responde a 27 afirmaciones en una escala de 5 puntos (puede saltar las que quiera y marcar las que le importan más) y obtiene su afinidad con cada partido que se presenta en su circunscripción, con la fuente de cada postura y un aviso de fiabilidad. No requiere registro.
+Herramienta de orientación del voto para las elecciones al Congreso de los Diputados. El usuario elige elección y provincia, responde a unas 27 afirmaciones (26 en el 23-J, tras descartar una que no diferencia) en una escala de 5 puntos (puede saltar las que quiera y marcar las que le importan más) y obtiene su afinidad con cada partido que se presenta en su circunscripción, con la fuente de cada postura y un aviso de fiabilidad. No requiere registro.
 
 Proyecto Integrado del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM), IES Portada Alta. Caso real: elecciones generales del 29-N de 2026. Elección de ejemplo y validación: generales del 23-J de 2023.
 
@@ -60,6 +60,7 @@ flutter analyze
 |---|---|
 | `test/domain/afinidad_test.dart` | motor de afinidad y niveles de fiabilidad |
 | `test/domain/filtro_provincia_test.dart` | partidos que se presentan en cada provincia |
+| `test/domain/preguntas_descartadas_test.dart` | descarte de las afirmaciones en las que todos los partidos coinciden |
 | `test/data/eleccion_json_test.dart` | lectura y validación del JSON, incluidos los dos ficheros reales |
 | `test/progreso_test.dart` | guardado y recuperación del progreso del usuario |
 | `test/widget_test.dart` | pantallas: inicio, cuestionario (saltar, importante), resultados, ficha y aviso global |
@@ -76,6 +77,7 @@ lib/
       eleccion.dart         modelo: elección, circunscripciones, partidos, preguntas, posturas
       afinidad.dart         motor de cálculo y aviso de fiabilidad
       filtro_provincia.dart partidos que se presentan en una provincia
+      preguntas_descartadas.dart  descarte de afirmaciones que no diferencian
     data/
       eleccion_json.dart    lectura y validación del JSON de una elección
       eleccion_repository.dart  origen de datos (hoy assets; después Firestore)
@@ -89,8 +91,10 @@ assets/elecciones/
 test/                     pruebas unitarias y de widgets
 docs/
   formato_json.md         formato del JSON por elección
+  fiabilidad.md           umbrales del aviso de fiabilidad y su justificación
   identidad_visual.md     logotipo, colores y tipografía
 portal/                   portal web estático
+tool/simular_fiabilidad.dart  simulación que respalda los umbrales de fiabilidad
 scripts/build_hosting.sh  junta portal y app web en build/hosting/ para Firebase Hosting
 android/, web/            proyectos de plataforma generados por Flutter
 ```
@@ -111,7 +115,7 @@ Aviso de fiabilidad por partido (umbrales en `ConfigFiabilidad`, `lib/src/domain
 | Media | entre el 50 % y el 75 % de las respondidas |
 | Alta | 75 % o más |
 
-Además, si el usuario responde menos de 10 preguntas, el resultado global se marca como poco fiable.
+Además, si el usuario responde menos de 10 preguntas, el resultado global se marca como poco fiable. La justificación de estas cifras, con una simulación sobre los datos reales, está en [docs/fiabilidad.md](docs/fiabilidad.md).
 
 ## Datos y metodología
 
@@ -125,7 +129,9 @@ Cada elección es un JSON autocontenido (formato en [docs/formato_json.md](docs/
 2. Si el programa no se pronuncia, voto mayoritario de los diputados del partido en el Pleno del Congreso de la legislatura anterior (datos abiertos de congreso.es), con un valor máximo de ±1. La abstención o el voto dividido cuentan como sin postura.
 3. Si no hay ninguna de las dos, la postura queda como «sin postura clara» y no entra en el cálculo.
 
-Si programa y voto se contradicen, prevalece el programa y la contradicción se anota en el campo `discrepancia`.
+Si programa y voto se contradicen, prevalece el programa, la contradicción se anota en el campo `discrepancia` y la ficha del partido la muestra. La ficha enlaza también al programa completo (`programa_url`); en el 23-J, CC y la CUP no tienen programa enlazable y sus posturas salen solo de votaciones.
+
+**Afirmaciones que no diferencian.** El anteproyecto descarta las afirmaciones en las que todos los partidos coinciden. La app lo aplica sola al cargar cada elección (`preguntas_descartadas.dart`): se quita una pregunta si todos los partidos con postura clara tienen exactamente el mismo valor, o si menos de dos tienen postura. Coincidir solo en la dirección (+1 frente a +2) no basta para quitarla, porque esa diferencia ya separa 25 puntos en la coincidencia. Con los datos actuales se descarta la q23 del 23-J (tres partidos, todos +1) y ninguna del 29-N. Los ficheros conservan las 27 para que la decisión quede documentada.
 
 Coaliciones nuevas: Unidad del Pueblo Canario (UPC: NC-BC, Podemos, IU y Sumar) entra en el 29-N porque integra a partidos con diputados en la XV. Como no tuvo grupo propio, su voto se toma de sus socios con escaño (diputados de Podemos y Grupo Sumar) y solo cuando coinciden. Teruel Existe no entra en el 29-N: no tuvo diputados en la XV (sí en la XIV, por eso está en el 23-J).
 

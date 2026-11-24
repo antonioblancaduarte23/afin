@@ -22,6 +22,7 @@ class Eleccion {
     required this.partidos,
     required this.preguntas,
     required this.posturas,
+    this.preguntasDescartadas = const [],
   });
 
   final String id;
@@ -32,6 +33,10 @@ class Eleccion {
   final List<Partido> partidos;
   final List<Pregunta> preguntas;
   final List<Postura> posturas;
+
+  /// Preguntas del fichero que no se usan porque no diferencian a los partidos
+  /// (ver `preguntas_descartadas.dart`). No están en [preguntas].
+  final List<Pregunta> preguntasDescartadas;
 
   /// Posturas indexadas por partido y pregunta: `[partidoId][preguntaId]`.
   Map<String, Map<String, Postura>> get posturasPorPartido {
@@ -64,11 +69,17 @@ class Partido {
     required this.siglas,
     required this.nombre,
     required this.circunscripciones,
+    this.programaUrl,
   });
 
   final String id;
   final String siglas;
   final String nombre;
+
+  /// Enlace al programa electoral de esta elección, o `null` si el partido no
+  /// publicó uno que se pueda enlazar (sus posturas salen entonces solo de
+  /// votaciones en el Congreso).
+  final String? programaUrl;
 
   /// Códigos INE de las circunscripciones donde se presenta.
   final Set<String> circunscripciones;

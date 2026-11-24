@@ -43,7 +43,8 @@ enum Fiabilidad { alta, media, baja }
 enum MotivoExclusion { saltada, sinPosturaClara }
 
 /// Umbrales del aviso de fiabilidad. Son una decisión metodológica, no técnica:
-/// hay que justificarlos en la memoria.
+/// la justificación y las cifras que la apoyan están en `docs/fiabilidad.md`
+/// (se reproducen con `tool/simular_fiabilidad.dart`).
 class ConfigFiabilidad {
   const ConfigFiabilidad({
     this.minRespondidas = 10,

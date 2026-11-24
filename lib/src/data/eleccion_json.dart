@@ -40,6 +40,17 @@ Eleccion eleccionDesdeJson(Map<String, dynamic> json) {
     return v;
   }
 
+  /// Campo opcional con una URL http(s). Si está pero no es válida, es un error.
+  String? urlOpcional(Map<String, dynamic> m, String clave, String contexto) {
+    final v = m[clave];
+    if (v == null) return null;
+    if (v is! String || !RegExp(r'^https?://').hasMatch(v)) {
+      errores.add('$contexto: "$clave" no es una URL http(s)');
+      return null;
+    }
+    return v;
+  }
+
   List<Map<String, dynamic>> lista(String clave) =>
       campo<List<dynamic>>(json, clave, 'raíz').cast<Map<String, dynamic>>();
 
@@ -71,6 +82,7 @@ Eleccion eleccionDesdeJson(Map<String, dynamic> json) {
             'circunscripciones',
             'partido ${p['id']}',
           ).cast<String>().toSet(),
+          programaUrl: urlOpcional(p, 'programa_url', 'partido ${p['id']}'),
         ),
     ];
     final preguntas = [
