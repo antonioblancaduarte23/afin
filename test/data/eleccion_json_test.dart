@@ -131,6 +131,14 @@ void main() {
       expect(e.posturas, hasLength(13 * 27));
     });
 
+    test('discrepancias programa/voto del cruce con la XV', () {
+      final con = {
+        for (final p in e.posturas)
+          if (p.discrepancia != null) '${p.partidoId}/${p.preguntaId}',
+      };
+      expect(con, {'junts/q19', 'bng/q04'});
+    });
+
     test('todos los partidos enlazan a su programa', () {
       for (final p in e.partidos) {
         expect(p.programaUrl, startsWith('https://'), reason: p.id);

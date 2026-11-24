@@ -3268,7 +3268,7 @@
    "url": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf#page=47",
    "pagina_pdf": 47,
    "nota": "Crítica a la regularización de 2026.",
-   "discrepancia": null,
+   "discrepancia": "El programa 2026 (-1) contradice el voto en la XV (+1). Prevalece el programa. Voto No de Junts (No: 7) en: Moción de Vox contra la regularización de 900.000 inmigrantes (votación 6, 12/12/2024).",
    "revisar_con_votaciones": false
   },
   {
@@ -4137,7 +4137,7 @@
    "url": "https://www.bng.gal/media/bnggaliza/files/2026/11/03/26_bng_xerais_documentos_programa_electoral.pdf#page=43",
    "pagina_pdf": 43,
    "nota": null,
-   "discrepancia": null,
+   "discrepancia": "El programa 2026 (-1) contradice el voto en la XV (+1). Prevalece el programa. Voto Sí de su diputado (Néstor Rego) en: Proposición no de Ley del PP para ajustar el IRPF por la inflación (votación 1, 12/06/2025).",
    "revisar_con_votaciones": false
   },
   {
@@ -5523,6 +5523,7 @@
   "partidos": "Partidos con diputados en la XV legislatura (incluido el Grupo Mixto) que concurren al 29N, sus sucesores directos (Frente Amplio por Sumar) y las coaliciones nuevas que integran a alguno de ellos (UPC, con Podemos y Sumar), como dice el §7 del anteproyecto.",
   "programas": "Junts: copia del programa en tualcentre.cat (no está en junts.cat). Compromís: versión de frontvalencia.org (57 págs.). UPC: manifiesto electoral (19 págs.) de unidadpueblocanario.org.",
   "pregunta_q19": "Reformulada para el 29N (decisión de Antonio, 21/11/2026): la regularización extraordinaria ya se aprobó por real decreto en abril de 2026. En el 23J se mantiene la redacción original.",
-  "votaciones": "Votaciones del Pleno de la XV (2.175, descargadas de los datos abiertos del Congreso el 21/11/2026; script datos/votaciones_xv/descargar_xv.py en el Mac). Voto mayoritario de los diputados del partido; abstención o voto dividido = sin dirección. Partidos del Grupo Mixto por diputado: Podemos (Belarra, Sánchez Serna, Velarde, Santana, Verstrynge), BNG (Rego), CC (Valido), Compromís (Micó, también mientras estuvo en Sumar). Solo se usan votaciones cuyo objeto coincide claramente con la afirmación; se descartan mociones de contenido mixto y convenios. Valor máximo ±1. UPC no tuvo grupo en la XV: se usa el voto de sus socios con escaño (Podemos y Grupo Sumar) solo cuando coinciden."
+  "votaciones": "Votaciones del Pleno de la XV (2.175, descargadas de los datos abiertos del Congreso el 21/11/2026; script datos/votaciones_xv/descargar_xv.py en el Mac). Voto mayoritario de los diputados del partido; abstención o voto dividido = sin dirección. Partidos del Grupo Mixto por diputado: Podemos (Belarra, Sánchez Serna, Velarde, Santana, Verstrynge), BNG (Rego), CC (Valido), Compromís (Micó, también mientras estuvo en Sumar). Solo se usan votaciones cuyo objeto coincide claramente con la afirmación; se descartan mociones de contenido mixto y convenios. Valor máximo ±1. UPC no tuvo grupo en la XV: se usa el voto de sus socios con escaño (Podemos y Grupo Sumar) solo cuando coinciden.",
+  "discrepancias": "Revisión del 24/11/2026: cada postura de programa (distinta de 0) se cruzó con las votaciones de la XV que ya respaldan alguna postura de esa pregunta (11 preguntas: q01, q02, q04, q05, q07, q09, q17, q19, q20, q21 y q27), con el voto mayoritario del partido y sin contar abstenciones. Salen 3 contradicciones; se anotan 2 (Junts q19, BNG q04). La de CC en q17 (voto No a la financiación singular para Cataluña frente a más autogobierno para Canarias en su programa) no se anota: la votación trata de una comunidad concreta y la afirmación de todas, así que votar No no contradice con claridad pedir más competencias para Canarias. Las otras 16 preguntas no tienen una votación clave validada en la XV y no se pueden cruzar."
  }
 }
