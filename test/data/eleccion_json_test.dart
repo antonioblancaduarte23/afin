@@ -89,6 +89,22 @@ void main() {
       expect(cobertura('cc'), 10);
     });
 
+    test('enlace al programa: todos menos CC y CUP, que no tienen', () {
+      final sin = {
+        for (final p in e.partidos)
+          if (p.programaUrl == null) p.id,
+      };
+      expect(sin, {'cc', 'cup'});
+    });
+
+    test('las 4 discrepancias programa/voto se leen del fichero', () {
+      final con = {
+        for (final p in e.posturas)
+          if (p.discrepancia != null) '${p.partidoId}/${p.preguntaId}',
+      };
+      expect(con, {'psoe/q02', 'psoe/q14', 'pp/q09', 'junts/q02'});
+    });
+
     test('de punta a punta: Barcelona, usuario que responde todo +2', () {
       final respuestas = {
         for (final q in e.preguntas) q.id: const Respuesta(valor: 2),
@@ -113,6 +129,12 @@ void main() {
       expect(e.partidos, hasLength(13));
       expect(e.preguntas, hasLength(27));
       expect(e.posturas, hasLength(13 * 27));
+    });
+
+    test('todos los partidos enlazan a su programa', () {
+      for (final p in e.partidos) {
+        expect(p.programaUrl, startsWith('https://'), reason: p.id);
+      }
     });
 
     test('toda postura con valor tiene fuente', () {
@@ -162,6 +184,19 @@ void main() {
       }
       p['fuente_tipo'] = 'tuit';
       expect(() => eleccionDesdeJson(j), _errorQueContiene('desconocido'));
+    });
+
+    test('programa_url es opcional, pero si está debe ser una URL', () {
+      final j = _minimo();
+      expect(eleccionDesdeJson(j).partidos.single.programaUrl, isNull);
+      final partido = (j['partidos'] as List).first as Map<String, dynamic>;
+      partido['programa_url'] = 'https://ejemplo.es/programa.pdf';
+      expect(
+        eleccionDesdeJson(j).partidos.single.programaUrl,
+        'https://ejemplo.es/programa.pdf',
+      );
+      partido['programa_url'] = 'programa.pdf';
+      expect(() => eleccionDesdeJson(j), _errorQueContiene('programa_url'));
     });
 
     test('rechaza valores fuera de rango', () {

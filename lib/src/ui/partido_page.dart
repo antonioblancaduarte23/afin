@@ -71,6 +71,7 @@ class _Ficha extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(partido.nombre, style: texto.titleLarge),
+            _EnlacePrograma(url: partido.programaUrl),
             const SizedBox(height: 8),
             Text(
               pct == null
@@ -157,6 +158,8 @@ class _Comparacion extends StatelessWidget {
                         fontStyle: FontStyle.italic,
                       ),
                     ),
+                  if (postura!.discrepancia != null)
+                    _AvisoDiscrepancia(texto: postura!.discrepancia!),
                   if (url != null)
                     TextButton.icon(
                       style: TextButton.styleFrom(
@@ -170,6 +173,79 @@ class _Comparacion extends StatelessWidget {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Enlace al programa electoral completo del partido (anteproyecto, §4).
+class _EnlacePrograma extends StatelessWidget {
+  const _EnlacePrograma({required this.url});
+
+  final String? url;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = this.url;
+    if (url == null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Text(
+          'No publicó un programa que se pueda enlazar: sus posturas salen '
+          'de sus votaciones en el Congreso.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      );
+    }
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        key: const Key('programa'),
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+        onPressed: () => launchUrl(Uri.parse(url)),
+        icon: const Icon(Icons.description_outlined, size: 18),
+        label: const Text('Ver su programa electoral'),
+      ),
+    );
+  }
+}
+
+/// Aviso de que el programa y el voto del partido en el Congreso se
+/// contradicen. La postura que cuenta es la del programa (anteproyecto, §7).
+class _AvisoDiscrepancia extends StatelessWidget {
+  const _AvisoDiscrepancia({required this.texto});
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    final colores = Theme.of(context).colorScheme;
+    return Container(
+      key: const Key('discrepancia'),
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: colores.tertiaryContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.compare_arrows,
+            size: 18,
+            color: colores.onTertiaryContainer,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'Su programa y su voto en el Congreso no coinciden. Cuenta el '
+              'programa. $texto',
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colores.onTertiaryContainer),
+            ),
+          ),
         ],
       ),
     );

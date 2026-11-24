@@ -64,11 +64,17 @@ class Partido {
     required this.siglas,
     required this.nombre,
     required this.circunscripciones,
+    this.programaUrl,
   });
 
   final String id;
   final String siglas;
   final String nombre;
+
+  /// Enlace al programa electoral de esta elección, o `null` si el partido no
+  /// publicó uno que se pueda enlazar (sus posturas salen entonces solo de
+  /// votaciones en el Congreso).
+  final String? programaUrl;
 
   /// Códigos INE de las circunscripciones donde se presenta.
   final Set<String> circunscripciones;

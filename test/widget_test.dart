@@ -141,6 +141,43 @@ void main() {
         findsWidgets,
       );
       expect(find.byIcon(Icons.open_in_new), findsWidgets);
+      // La CUP no tiene programa enlazable en el 23-J.
+      expect(find.byKey(const Key('programa')), findsNothing);
+      expect(find.textContaining('No publicó un programa'), findsOneWidget);
+    });
+
+    testWidgets('ficha del PSOE: enlace al programa y discrepancia', (
+      tester,
+    ) async {
+      await montarApp(tester, progreso: _todasMuyDeAcuerdo('28'));
+      await tester.tap(find.byKey(const Key('continuar')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resultados'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('partido_psoe')),
+        200,
+      );
+      await tester.tap(find.byKey(const Key('partido_psoe')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('programa')), findsOneWidget);
+      // PSOE tiene dos discrepancias en el 23-J (q02 y q14). La lista se
+      // construye al desplazarse, así que se busca la segunda bajando.
+      expect(find.byKey(const Key('discrepancia')), findsOneWidget);
+      expect(find.textContaining('Cuenta el programa'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('El programa 2023 (-1) contradice'),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(
+        find.ancestor(
+          of: find.textContaining('El programa 2023 (-1) contradice'),
+          matching: find.byKey(const Key('discrepancia')),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('pocas respuestas muestran el aviso global', (tester) async {
