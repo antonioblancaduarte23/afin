@@ -1,3 +1,6 @@
+// Afín · Configuración Gradle común a todos los módulos Android.
+// Autor: Antonio Blanca Duarte (base generada por flutter create)
+
 allprojects {
     repositories {
         google()

@@ -1,3 +1,6 @@
+# Afín · Integración continua: análisis estático y pruebas en cada push y PR.
+# Autor: Antonio Blanca Duarte
+
 name: CI
 
 on:
