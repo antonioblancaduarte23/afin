@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Afín · Fuente de los diagramas del manual (arquitectura, modelo de datos, navegación, Gantt); se renderizan a PNG -->
+<!-- Autor: Antonio Blanca Duarte -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(bricolage-800.woff2);font-weight:800}
+@font-face{font-family:B;src:url(bricolage-600.woff2);font-weight:600}
+@font-face{font-family:A;src:url(atkinson-400.woff2);font-weight:400}
+@font-face{font-family:A;src:url(atkinson-700.woff2);font-weight:700}
+body{margin:0;background:#fff;font-family:A;color:#15202B}
+.d{padding:28px;background:#fff;display:inline-block;margin:10px}
+h3{font-family:B;font-weight:800;margin:0 0 14px;font-size:20px}
+.box{border:2px solid #15202B;border-radius:10px;background:#fff;min-width:150px}
+.box .t{background:#0A7C78;color:#fff;font-family:B;font-weight:600;padding:6px 10px;border-radius:7px 7px 0 0;font-size:15px}
+.box .t.g{background:#15202B}
+.box ul{margin:0;padding:8px 10px 8px 26px;font-size:13px;line-height:1.45}
+.box ul li.k{font-weight:700}
+.note{font-size:12.5px;color:#44545f}
+svg text{font-family:A}
+.lay{border:2px solid #15202B;border-radius:10px;padding:10px 14px;margin:8px 0;background:#F3F6F6}
+.lay b{font-family:B;font-weight:600}
+.lay.a{background:#DCEFEC;border-color:#0A7C78}
+.row{display:flex;gap:14px;align-items:stretch}
+.small{font-size:13px}
+.scr{border:2px solid #15202B;border-radius:12px;padding:10px;width:170px;text-align:center;background:#fff}
+.scr b{font-family:B;font-weight:800;display:block;font-size:16px;color:#0A7C78}
+.scr span{font-size:12px;color:#44545f}
+.mono{font-family:monospace;font-size:13px;white-space:pre;line-height:1.5;background:#F3F6F6;border-radius:10px;padding:14px;border:1px solid #cfd8dc}
+</style></head><body>
+
+<div class="d" id="logo" style="padding:40px 60px"><img src="logo.svg" style="width:520px"></div>
+
+<div class="d" id="er" style="width:1000px">
+<h3>Modelo conceptual (entidad-relación)</h3>
+<svg width="1000" height="560" viewBox="0 0 1000 560">
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15202B"/></marker></defs>
+<g font-size="13">
+<!-- lines -->
+<line x1="500" y1="95" x2="160" y2="215" stroke="#15202B" stroke-width="2"/>
+<line x1="500" y1="95" x2="420" y2="215" stroke="#15202B" stroke-width="2"/>
+<line x1="500" y1="95" x2="660" y2="215" stroke="#15202B" stroke-width="2"/>
+<line x1="500" y1="95" x2="880" y2="215" stroke="#15202B" stroke-width="2"/>
+<line x1="230" y1="265" x2="350" y2="265" stroke="#15202B" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="735" y1="265" x2="805" y2="265" stroke="#15202B" stroke-width="2"/>
+<line x1="420" y1="315" x2="540" y2="440" stroke="#15202B" stroke-width="2"/>
+<line x1="880" y1="315" x2="640" y2="440" stroke="#15202B" stroke-width="2"/>
+<!-- cardinalities -->
+<text x="470" y="125">1</text><text x="160" y="205">N</text><text x="405" y="205">N</text><text x="665" y="205">N</text><text x="885" y="205">N</text>
+<text x="240" y="255">N</text><text x="335" y="255">M</text><text x="252" y="290" fill="#44545f">se presenta en</text>
+<text x="745" y="255">N</text><text x="790" y="255">1</text><text x="770" y="335" text-anchor="middle" fill="#44545f">pertenece a</text>
+<text x="430" y="345">1</text><text x="520" y="435">N</text>
+<text x="870" y="345">1</text><text x="650" y="435">N</text>
+<!-- entities -->
+<rect x="410" y="45" width="180" height="50" rx="8" fill="#0A7C78"/><text x="500" y="76" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">ELECCIÓN</text>
+<rect x="60" y="215" width="170" height="100" rx="8" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="145" y="240" text-anchor="middle" font-weight="700" font-size="15">CIRCUNSCRIPCIÓN</text><text x="72" y="265"><tspan font-weight="700">codigo_ine</tspan> (PK)</text><text x="72" y="285">nombre</text>
+<rect x="350" y="215" width="140" height="100" rx="8" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="420" y="240" text-anchor="middle" font-weight="700" font-size="15">PARTIDO</text><text x="362" y="262"><tspan font-weight="700">id</tspan> (PK)</text><text x="362" y="280">siglas, nombre</text><text x="362" y="298">programa_url</text>
+<rect x="585" y="215" width="150" height="100" rx="8" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="660" y="240" text-anchor="middle" font-weight="700" font-size="15">PREGUNTA</text><text x="597" y="262"><tspan font-weight="700">id</tspan> (PK)</text><text x="597" y="280">texto, orden</text><text x="597" y="298">bloque (FK)</text>
+<rect x="805" y="215" width="150" height="100" rx="8" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="880" y="240" text-anchor="middle" font-weight="700" font-size="15">BLOQUE</text><text x="817" y="262"><tspan font-weight="700">id</tspan> (PK)</text><text x="817" y="280">nombre (tema)</text>
+<rect x="470" y="440" width="240" height="110" rx="8" fill="#DCEFEC" stroke="#0A7C78" stroke-width="2"/><text x="590" y="463" text-anchor="middle" font-weight="700" font-size="15">POSTURA</text><text x="482" y="484"><tspan font-weight="700">partido + pregunta</tspan> (PK)</text><text x="482" y="502">valor -2..+2 | null (sin postura)</text><text x="482" y="520">fuente_tipo, cita, url</text><text x="482" y="538">discrepancia, nota</text>
+<text x="50" y="40" class="note" fill="#44545f" font-size="13">ELECCIÓN: id, nombre, fecha, metodología, versión</text>
+<text x="50" y="430" fill="#44545f" font-size="12.5">Una postura por cada par partido × pregunta</text>
+<text x="50" y="448" fill="#44545f" font-size="12.5">(relación N:M entre PARTIDO y PREGUNTA con atributos).</text>
+<text x="50" y="476" fill="#44545f" font-size="12.5">En el dispositivo (no en el servidor): PROGRESO =</text>
+<text x="50" y="494" fill="#44545f" font-size="12.5">elección, provincia, índice y RESPUESTA (valor, importante)</text>
+<text x="50" y="512" fill="#44545f" font-size="12.5">por pregunta. No hay entidad USUARIO: no hay registro.</text>
+</g></svg></div>
+
+<div class="d" id="fs" style="width:820px">
+<h3>Modelo lógico en Cloud Firestore</h3>
+<div class="mono">elecciones/                       (colección)
+├── generales-2023-07-23           (documento raíz de la elección)
+│     eleccion {id, nombre, fecha, camara, legislatura_referencia}
+│     circunscripciones [ {codigo_ine, nombre} ×52 ]
+│     bloques [ {id, nombre} ×9 ]
+│     excluidos, metodologia, escala, esquema_postura
+│     version  = SHA-256 del JSON importado
+│     ├── preguntas/                (subcolección: 27 documentos)
+│     │     q01 {id, bloque, texto, sentido, orden}
+│     └── partidos/                 (subcolección: 14 documentos)
+│           psoe {id, siglas, nombre, circunscripciones[], programa_url, orden,
+│                 posturas: { q01: {valor, fuente_tipo, cita, url, discrepancia…},
+│                             q02: {…} … } }
+└── generales-2026-11-29           (misma estructura: 27 preguntas, 13 partidos)
+
+contactos/{auto-id}                (formulario del portal: solo creación)
+      nombre, email, motivo, mensaje, creado</div>
+<p class="note">Cargar el 23-J cuesta 1 + 27 + 14 = 42 lecturas en lugar de 378 (una por postura).</p>
+</div>
+
+<div class="d" id="arq" style="width:900px">
+<h3>Arquitectura</h3>
+<div class="row">
+ <div style="flex:1.2">
+  <div class="lay"><b>Interfaz (Flutter)</b><br><span class="small">InicioPage · CuestionarioPage · ResultadosPage · PartidoPage — rutas con go_router</span></div>
+  <div class="lay"><b>Estado (Riverpod)</b><br><span class="small">providers.dart (elección, partidos de la provincia, resultado) · progreso.dart (respuestas → shared_preferences)</span></div>
+  <div class="lay a"><b>Dominio (Dart puro)</b><br><span class="small">eleccion.dart (modelo) · afinidad.dart (motor y fiabilidad) · filtro_provincia.dart · preguntas_descartadas.dart</span></div>
+  <div class="lay"><b>Datos</b><br><span class="small">EleccionRepositoryConCache: Firestore → copia local → assets · eleccion_json.dart (validación) · formato_firestore.dart</span></div>
+ </div>
+ <div style="flex:1">
+  <div class="lay a" style="background:#fff"><b>Firebase (proyecto afin-c5da7)</b><br><span class="small">Cloud Firestore (europe-southwest1): elecciones (lectura pública), contactos (solo creación)<br>Hosting: portal en /, app web en /app/, APK en /descargas/</span></div>
+  <div class="lay"><b>Importador</b> <span class="small">tool/importar_eleccion.dart</span><br><span class="small">JSON de la elección → valida → SHA-256 → commit atómico por API REST con cuenta de servicio</span></div>
+  <div class="lay"><b>Portal web</b><br><span class="small">HTML + CSS + JS sin dependencias; formulario → Firestore</span></div>
+  <div class="lay"><b>GitHub</b><br><span class="small">Repositorio privado, PR y CI (formato, análisis, pruebas, importación simulada)</span></div>
+ </div>
+</div></div>
+
+<div class="d" id="nav" style="width:980px">
+<h3>Esquema de navegación</h3>
+<svg width="980" height="330" viewBox="0 0 980 330"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15202B"/></marker></defs>
+<g font-size="13">
+<rect x="20" y="110" width="190" height="110" rx="12" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="115" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0A7C78">Inicio</text><text x="115" y="160" text-anchor="middle" fill="#44545f">ruta /</text><text x="115" y="182" text-anchor="middle">elección + provincia</text><text x="115" y="200" text-anchor="middle">Empezar / Continuar</text>
+<rect x="280" y="110" width="190" height="110" rx="12" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="375" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0A7C78">Cuestionario</text><text x="375" y="160" text-anchor="middle" fill="#44545f">/cuestionario</text><text x="375" y="182" text-anchor="middle">pregunta n de N</text><text x="375" y="200" text-anchor="middle">Atrás · Saltar · Importante</text>
+<rect x="540" y="110" width="190" height="110" rx="12" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="635" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0A7C78">Resultados</text><text x="635" y="160" text-anchor="middle" fill="#44545f">/resultados</text><text x="635" y="182" text-anchor="middle">ranking + avisos</text><text x="635" y="200" text-anchor="middle">Empezar de nuevo</text>
+<rect x="780" y="110" width="180" height="110" rx="12" fill="#fff" stroke="#15202B" stroke-width="2"/><text x="870" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0A7C78">Ficha de partido</text><text x="870" y="160" text-anchor="middle" fill="#44545f">/partido/:id</text><text x="870" y="182" text-anchor="middle">comparativa y fuentes</text><text x="870" y="200" text-anchor="middle">enlaces externos</text>
+<line x1="210" y1="150" x2="278" y2="150" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="244" y="140" text-anchor="middle" font-size="11.5">Empezar</text>
+<line x1="470" y1="150" x2="538" y2="150" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="504" y="98" text-anchor="middle" font-size="11.5">fin del test o</text><text x="504" y="114" text-anchor="middle" font-size="11.5">botón Resultados</text>
+<line x1="538" y1="190" x2="472" y2="190" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="504" y="208" text-anchor="middle" font-size="11.5">volver</text>
+<line x1="730" y1="150" x2="778" y2="150" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="754" y="140" text-anchor="middle" font-size="11.5">tocar</text>
+<line x1="778" y1="190" x2="732" y2="190" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="754" y="208" text-anchor="middle" font-size="11.5">atrás</text>
+<path d="M375 110 C 375 50, 115 50, 115 108" fill="none" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="245" y="55" text-anchor="middle" font-size="11.5">icono Inicio</text>
+<path d="M635 222 C 635 300, 115 300, 115 222" fill="none" stroke="#15202B" stroke-width="2" marker-end="url(#a)"/><text x="375" y="292" text-anchor="middle" font-size="11.5">Empezar de nuevo (borra respuestas)</text>
+<rect x="800" y="250" width="150" height="55" rx="10" fill="#DCEFEC" stroke="#0A7C78" stroke-width="2"/><text x="875" y="273" text-anchor="middle">Programa / votación</text><text x="875" y="292" text-anchor="middle" fill="#44545f">(navegador externo)</text>
+<line x1="870" y1="220" x2="870" y2="248" stroke="#0A7C78" stroke-width="2" marker-end="url(#a)"/>
+</g></svg></div>
+<div class="d" id="gantt"><h3>Diagrama de Gantt (oct.–dic. 2026)</h3><svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" font-family="A" font-size="13"><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F3F6F6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#9FB8B6" stroke-width="3"/></pattern></defs><line x1="330.0" y1="50" x2="330.0" y2="480" stroke="#dde4e6"/><text x="332.0" y="44" font-size="11" fill="#44545f">19/10</text><line x1="415.55555555555554" y1="50" x2="415.55555555555554" y2="480" stroke="#dde4e6"/><text x="417.55555555555554" y="44" font-size="11" fill="#44545f">26/10</text><line x1="501.1111111111111" y1="50" x2="501.1111111111111" y2="480" stroke="#dde4e6"/><text x="503.1111111111111" y="44" font-size="11" fill="#44545f">2/11</text><line x1="586.6666666666666" y1="50" x2="586.6666666666666" y2="480" stroke="#dde4e6"/><text x="588.6666666666666" y="44" font-size="11" fill="#44545f">9/11</text><line x1="672.2222222222222" y1="50" x2="672.2222222222222" y2="480" stroke="#dde4e6"/><text x="674.2222222222222" y="44" font-size="11" fill="#44545f">16/11</text><line x1="757.7777777777778" y1="50" x2="757.7777777777778" y2="480" stroke="#dde4e6"/><text x="759.7777777777778" y="44" font-size="11" fill="#44545f">23/11</text><line x1="843.3333333333333" y1="50" x2="843.3333333333333" y2="480" stroke="#dde4e6"/><text x="845.3333333333333" y="44" font-size="11" fill="#44545f">30/11</text><line x1="928.8888888888888" y1="50" x2="928.8888888888888" y2="480" stroke="#dde4e6"/><text x="930.8888888888888" y="44" font-size="11" fill="#44545f">7/12</text><line x1="1014.4444444444443" y1="50" x2="1014.4444444444443" y2="480" stroke="#dde4e6"/><text x="1016.4444444444443" y="44" font-size="11" fill="#44545f">14/12</text><rect x="0" y="60" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="79">1. Anteproyecto (v1, revisión, v2)</text><rect x="366.6666666666667" y="67" width="61.11111111111111" height="16" rx="3" fill="#0A7C78" stroke="none"/><text x="6" y="109">2. Metodología y datos del 23-J</text><rect x="378.8888888888889" y="97" width="61.11111111111111" height="16" rx="3" fill="#0A7C78" stroke="none"/><rect x="0" y="120" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="139">3. Motor, modelo de datos y pruebas</text><rect x="427.77777777777777" y="127" width="12.222222222222221" height="16" rx="3" fill="#0A7C78" stroke="none"/><text x="6" y="169">4. Pantallas de la app</text><rect x="427.77777777777777" y="157" width="12.222222222222221" height="16" rx="3" fill="#0A7C78" stroke="none"/><rect x="0" y="180" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="199">5. Espera a candidaturas (BOE 3/11) y programas</text><rect x="440.0" y="187" width="293.3333333333333" height="16" rx="3" fill="url(#h)" stroke="#9FB8B6"/><text x="6" y="229">6. Datos del 29-N (programas y votaciones XV)</text><rect x="733.3333333333333" y="217" width="36.666666666666664" height="16" rx="3" fill="#0A7C78" stroke="none"/><rect x="0" y="240" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="259">7. Portal web</text><rect x="733.3333333333333" y="247" width="12.222222222222221" height="16" rx="3" fill="#0A7C78" stroke="none"/><text x="6" y="289">8. Firebase: Firestore, importador, Hosting</text><rect x="733.3333333333333" y="277" width="36.666666666666664" height="16" rx="3" fill="#0A7C78" stroke="none"/><rect x="0" y="300" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="319">9. Auditoría y correcciones</text><rect x="733.3333333333333" y="307" width="48.888888888888886" height="16" rx="3" fill="#0A7C78" stroke="none"/><text x="6" y="349">10. APK y capturas</text><rect x="843.3333333333333" y="337" width="12.222222222222221" height="16" rx="3" fill="#0A7C78" stroke="none"/><rect x="0" y="360" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="379">11. Diseño en Figma</text><rect x="880.0" y="367" width="85.55555555555554" height="16" rx="3" fill="#9FB8B6" stroke="#9FB8B6"/><text x="6" y="409">12. Manuales del proyecto y de usuario</text><rect x="880.0" y="397" width="97.77777777777777" height="16" rx="3" fill="#9FB8B6" stroke="#9FB8B6"/><rect x="0" y="420" width="1100" height="30" fill="#F7F9F9"/><text x="6" y="439">13. Presentación y ensayo</text><rect x="965.5555555555555" y="427" width="48.888888888888886" height="16" rx="3" fill="#9FB8B6" stroke="#9FB8B6"/><text x="6" y="469">14. Margen, revisión y entrega</text><rect x="1014.4444444444443" y="457" width="36.666666666666664" height="16" rx="3" fill="#9FB8B6" stroke="#9FB8B6"/><line x1="880.0" y1="54" x2="880.0" y2="480" stroke="#C0392B" stroke-dasharray="4 3"/><text x="883.0" y="494" fill="#C0392B" font-size="11">hoy (3/12)</text><line x1="837.2222222222222" y1="54" x2="837.2222222222222" y2="480" stroke="#15202B" stroke-width="1.5"/><text x="823.2222222222222" y="508" font-size="11" font-weight="700">29-N</text><line x1="1044.9999999999998" y1="54" x2="1044.9999999999998" y2="480" stroke="#15202B" stroke-width="1.5"/><text x="1030.9999999999998" y="508" font-size="11" font-weight="700">Entrega</text><rect x="6" y="519" width="22" height="12" fill="#0A7C78"/><text x="34" y="530">Real (fechas de los commits y entregas)</text><rect x="320" y="519" width="22" height="12" fill="#9FB8B6"/><text x="348" y="530">Planificado</text><rect x="460" y="519" width="22" height="12" fill="url(#h)" stroke="#9FB8B6"/><text x="488" y="530">Espera, sin trabajo en el proyecto</text></svg></div></body></html>

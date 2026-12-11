@@ -1,0 +1,28 @@
+﻿id;bloque;afirmacion;sentido;ancla_fuente;ok/cambiar/quitar;comentario
+q01;vivienda;Las administraciones deberían poder limitar el precio del alquiler en las zonas de mercado tensionado.;izq;Ley 12/2023 por el derecho a la vivienda;;
+q02;vivienda;Debe existir un procedimiento judicial rápido para desalojar viviendas ocupadas ilegalmente en menos de 48 horas.;der;"Proposiciones de ley sobre okupación en la XIV; programas 2023";;
+q03;vivienda;Los grandes propietarios de viviendas vacías deberían pagar más impuestos por mantenerlas desocupadas.;izq;Ley 12/2023 (recargo IBI vivienda vacía);;
+q04;economia;Habría que bajar el IRPF a todos los tramos, aunque eso reduzca la recaudación.;der;Programas 2023;;
+q05;economia;Los impuestos extraordinarios a la banca y a las grandes energéticas deberían mantenerse de forma permanente.;izq;Ley 38/2022 (gravámenes temporales energético y banca);;
+q06;economia;El Impuesto sobre el Patrimonio y el de grandes fortunas deberían suprimirse.;der;Ley 38/2022 (impuesto temporal de solidaridad de las grandes fortunas);;
+q07;trabajo;La jornada laboral máxima debería reducirse por ley a 37,5 horas semanales sin reducción de sueldo.;izq;Programas 2023;;
+q08;trabajo;La reforma laboral de 2021 debería derogarse.;der;RDL 32/2021 (convalidación, 3-2-2022);;
+q09;trabajo;Las pensiones deben revalorizarse cada año según el IPC aunque haya que subir las cotizaciones.;izq;Ley 21/2021 y RDL 2/2023 de pensiones;;
+q10;sanidad;La sanidad pública debería reducir la gestión privada de hospitales y centros de salud.;izq;Programas 2023;;
+q11;sanidad;Los pacientes deberían poder elegir ser atendidos en un centro privado pagado por la sanidad pública cuando la lista de espera supere un plazo máximo.;der;Programas 2023;;
+q12;sanidad;La atención sanitaria pública debe cubrir a todas las personas residentes, también a las que están en situación irregular.;izq;"Programas 2023; RDL 7/2018 y anteproyecto de ley de universalidad";;
+q13;educacion;Las familias deberían poder elegir que el castellano sea lengua vehicular de la enseñanza de sus hijos en todo el territorio.;der;LO 3/2020 (LOMLOE);;
+q14;educacion;Los colegios concertados deberían dejar de recibir fondos públicos nuevos en favor de la escuela pública.;izq;LO 3/2020 (LOMLOE);;
+q15;educacion;La educación de 0 a 3 años debería ser universal y gratuita.;izq;Programas 2023;;
+q16;territorio;Cataluña debería poder celebrar un referéndum de autodeterminación pactado con el Estado.;terr;"Programas 2023; proposiciones en la XIV";;
+q17;territorio;Las comunidades autónomas deberían asumir más competencias, incluida una mayor autonomía fiscal.;terr;Programas 2023;;
+q18;territorio;El Estado debería recuperar competencias autonómicas como la educación o la sanidad.;der;Programas 2023;;
+q19;inmigracion;Debería aprobarse una regularización extraordinaria de las personas inmigrantes que ya viven y trabajan en España.;izq;Programas 2023 (ILP regularización en recogida de firmas);;
+q20;inmigracion;Los inmigrantes en situación irregular deberían ser expulsados en todos los casos.;der;Programas 2023;;
+q21;medioambiente;Debería alargarse la vida de las centrales nucleares más allá del calendario de cierre previsto (2027-2035).;der;"PNIEC 2021-2030; Ley 7/2021 de cambio climático";;
+q22;medioambiente;La lucha contra el cambio climático no debe justificar subir impuestos ni prohibir vehículos de combustión.;der;Ley 7/2021 de cambio climático (votación final);;
+q23;medioambiente;Debería limitarse la ganadería intensiva y las macrogranjas.;izq;Programas 2023;;
+q24;derechos;La ley de eutanasia debe mantenerse.;izq;LO 3/2021 de regulación de la eutanasia;;
+q25;derechos;Las personas mayores de 16 años deberían poder cambiar de sexo en el Registro Civil sin informes médicos.;izq;Ley 4/2023 (ley trans);;
+q26;derechos;Las menores de 16 y 17 años deberían necesitar el consentimiento de sus padres para abortar.;der;LO 1/2023 de reforma de la ley del aborto;;
+q27;derechos;La Ley de Memoria Democrática debería derogarse.;der;Ley 20/2022 de Memoria Democrática;;
