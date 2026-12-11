@@ -4,19 +4,32 @@ Herramienta de orientación del voto para las elecciones al Congreso de los Dipu
 
 Proyecto Integrado del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM), IES Portada Alta. Caso real: elecciones generales del 29-N de 2026. Elección de ejemplo y validación: generales del 23-J de 2023.
 
+## Para el tribunal
+
+| Qué | Dónde |
+|---|---|
+| App web (sin instalar nada) | https://afin-c5da7.web.app/app/ |
+| APK para Android (1.0.0) | https://afin-c5da7.web.app/descarga.html ([descarga directa](https://afin-c5da7.web.app/descargas/afin.apk), SHA-256 en `afin.apk.sha256`) |
+| Portal web del proyecto | https://afin-c5da7.web.app |
+| Manual del proyecto y manual de usuario | [docs/entrega/manuales/](docs/entrega/manuales/) (PDF y Word) |
+| Presentación de la defensa | [docs/entrega/presentacion/](docs/entrega/presentacion/) |
+| Diagramas (arquitectura, modelo de datos, navegación, Gantt) | [docs/entrega/diagramas/](docs/entrega/diagramas/) |
+| Capturas de la app y del portal | [docs/entrega/capturas/](docs/entrega/capturas/) |
+| Diseño en Figma | https://www.figma.com/design/ACZZcef1t2gEfY4qTBxPtv |
+| Datos de trabajo (revisión de posturas, votaciones) | [docs/datos/](docs/datos/) |
+
+El índice completo de la documentación está en [docs/entrega/README.md](docs/entrega/README.md).
+
 ## Estado
 
-| Parte | Estado |
-|---|---|
-| Motor de afinidad, modelo de datos, validación del JSON y filtro por provincia, con pruebas | Hecho |
-| Pantallas: inicio (elección y provincia), cuestionario, resultados y ficha de partido; progreso guardado en el dispositivo | Hecho |
-| Datos del 23-J de 2023: 14 partidos, 27 preguntas, 231 de 378 posturas con fuente | Hecho |
-| Datos del 29-N de 2026: 13 partidos, 27 preguntas, 247 de 351 posturas con fuente | Hecho |
-| Portal web (inicio, qué ofrecemos, quiénes somos, contacto, descarga, privacidad) | Hecho |
-| Firebase (Firestore + Hosting) e importador JSON → Firestore | **Pendiente**: en una rama aparte, a la espera de crear el proyecto de Firebase con la cuenta de Google del autor |
-| APK firmado, diseño en Figma, manuales y presentación | Pendiente |
+Todas las partes del anteproyecto están hechas: motor de afinidad con pruebas, pantallas, datos del 23-J y del 29-N, Firebase (Firestore + Hosting) con importador JSON → Firestore, portal web, APK, diseño en Figma, manuales y presentación.
 
-Mientras no exista el proyecto de Firebase, la app lee los datos de los JSON empaquetados en `assets/elecciones/` y el formulario de contacto del portal valida pero no envía.
+| Elección | Partidos | Preguntas | Posturas con fuente |
+|---|---|---|---|
+| 23-J 2023 (ejemplo y validación) | 14 | 27 (26 tras descartar la q23) | 231 / 378 |
+| 29-N 2026 (caso real) | 13 | 27 | 247 / 351 |
+
+La app lee las elecciones de Firestore y guarda una copia local por versión; si no hay conexión ni copia, usa los JSON empaquetados en `assets/elecciones/`. El APK publicado está firmado con el certificado de depuración (la firma de publicación queda como mejora futura).
 
 ## Stack
 
@@ -45,7 +58,7 @@ flutter build apk          # genera build/app/outputs/flutter-apk/app-release.ap
 flutter build web          # genera la versión web en build/web
 ```
 
-No hace falta configurar nada más: los datos de las dos elecciones van dentro de la app.
+No hace falta configurar nada más: la app se conecta al proyecto de Firebase público (`lib/firebase_options.dart`) y, si no puede, usa los datos empaquetados.
 
 ## Pruebas
 
@@ -80,7 +93,9 @@ lib/
       preguntas_descartadas.dart  descarte de afirmaciones que no diferencian
     data/
       eleccion_json.dart    lectura y validación del JSON de una elección
-      eleccion_repository.dart  origen de datos (hoy assets; después Firestore)
+      eleccion_repository.dart  origen de datos desde los assets
+      eleccion_repository_cache.dart  Firestore → copia local por versión → assets
+      fuente_firestore.dart, formato_firestore.dart  lectura y formato en Firestore
     providers.dart        providers de Riverpod
     progreso.dart         estado del usuario, guardado con shared_preferences
     app.dart              MaterialApp + rutas de go_router
@@ -90,10 +105,14 @@ assets/elecciones/
   generales_2026.json     29-N 2026
 test/                     pruebas unitarias y de widgets
 docs/
+  entrega/                manuales, presentación, diagramas y capturas (ver su README)
+  datos/                  datos de trabajo: revisión de posturas y votaciones clave
+  firebase.md             puesta en marcha de Firebase e importación
   formato_json.md         formato del JSON por elección
   fiabilidad.md           umbrales del aviso de fiabilidad y su justificación
   identidad_visual.md     logotipo, colores y tipografía
 portal/                   portal web estático
+tool/importar_eleccion.dart  importador JSON → Firestore (cuenta de servicio, nunca en el repo)
 tool/simular_fiabilidad.dart  simulación que respalda los umbrales de fiabilidad
 scripts/build_hosting.sh  junta portal y app web en build/hosting/ para Firebase Hosting
 android/, web/            proyectos de plataforma generados por Flutter
@@ -154,14 +173,14 @@ El portal es HTML, CSS y JavaScript sin dependencias ni paso de compilación. Pa
 cd portal && python3 -m http.server
 ```
 
-Cuando exista el proyecto de Firebase, el portal se publicará en la raíz del sitio y la app web en `/app/`:
+Está publicado en https://afin-c5da7.web.app, con la app web en `/app/` y el APK en `/descargas/`:
 
 ```bash
 scripts/build_hosting.sh --apk   # compila APK y web y prepara build/hosting/
 firebase deploy --only hosting
 ```
 
-El formulario de contacto guardará los mensajes en Firestore cuando se rellene `portal/js/firebase-config.js`; hasta entonces, valida pero no envía.
+El formulario de contacto guarda los mensajes en la colección `contactos` de Firestore; las reglas (`firestore.rules`) solo permiten crear documentos con los campos esperados, nunca leerlos. La configuración web de Firebase (`apiKey` incluida) es pública por diseño: la protección está en las reglas. La clave de la cuenta de servicio del importador no está en el repositorio (ver [docs/firebase.md](docs/firebase.md)).
 
 ## Autor
 
