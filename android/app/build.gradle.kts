@@ -1,3 +1,6 @@
+// Afín · Configuración de compilación del módulo Android (id es.afin.afin, versión, firma).
+// Autor: Antonio Blanca Duarte (base generada por flutter create)
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.

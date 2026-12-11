@@ -1,3 +1,6 @@
+// Afín · Ajustes de Gradle: localiza el SDK de Flutter y declara los plugins.
+// Autor: Antonio Blanca Duarte (base generada por flutter create)
+
 pluginManagement {
     val flutterSdkPath =
         run {

@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// Reglas de seguridad de Cloud Firestore de Afín.
+// Afín · Reglas de seguridad de Cloud Firestore (elecciones y contactos).
+// Autor: Antonio Blanca Duarte
 //
 // - Las elecciones (con sus preguntas, partidos y posturas) son públicas y de
 //   solo lectura: la app no tiene registro de usuarios. Solo el importador
