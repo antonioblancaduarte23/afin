@@ -702,7 +702,7 @@ Ejemplos de casos de prueba del motor:
 | Sin preguntas en común | ninguna respuesta coincide con una postura | afinidad `null`, partido al final | Correcto |
 | CUP 23-J | 6 de 27 posturas | fiabilidad baja | Correcto |
 
-Pruebas manuales: recorrido completo en la versión web publicada (29-N en Barcelona y 23-J en Teruel), recarga de la página a mitad del cuestionario, apertura de las fuentes y comprobación de los avisos (son las capturas de este manual). [PENDIENTE ANTONIO: añadir las pruebas hechas en el móvil Android (modelo y versión) y la prueba en modo avión.]
+Pruebas manuales: recorrido completo en la versión web publicada (29-N en Barcelona y 23-J en Teruel), recarga de la página a mitad del cuestionario, apertura de las fuentes y comprobación de los avisos (son las capturas de este manual). En Android se ha instalado el APK 1.0.0 en un móvil real, un OnePlus Nord N10 5G con Android 11, y la aplicación ha funcionado correctamente.
 
 ## 9.2. Afirmaciones del cuestionario (29-N)
 
