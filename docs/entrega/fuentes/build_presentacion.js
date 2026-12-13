@@ -710,14 +710,16 @@ Cifrar además cada mensaje del formulario con una clave pública propia no esta
       txt(s, pasos[i], { x: x + 0.8, y, w: w - 1.1, h: 0.46, fontSize: 15, color: WHITE, valign: "middle", fontFace: "Courier New" });
     }
     tarjeta(s, x, 5.0, w, 1.8, { name: "Pruebas manuales" });
-    txt(s, [{ text: "Pruebas manuales", options: { bold: true, breakLine: true, fontSize: 16 } }, { text: "Recorrido completo en la web publicada (29-N en Barcelona, 23-J en Teruel), recarga a mitad del cuestionario y apertura de fuentes.", options: { fontSize: 13, color: MUTED } }],
+    txt(s, [{ text: "Pruebas manuales", options: { bold: true, breakLine: true, fontSize: 16 } },
+      { text: "Web: ", options: { bold: true, fontSize: 12, color: MUTED } }, { text: "recorrido completo (29-N en Barcelona, 23-J en Teruel), recarga a mitad y apertura de fuentes.", options: { fontSize: 12, color: MUTED, breakLine: true } },
+      { text: "Android: ", options: { bold: true, fontSize: 12, color: MUTED } }, { text: "APK 1.0.0 en un móvil real, OnePlus Nord N10 5G con Android 11.", options: { fontSize: 12, color: MUTED } }],
       { x: x + 0.3, y: 5.15, w: w - 0.6, h: 1.55, paraSpaceAfter: 3 });
     s.addNotes(`[20:00–21:00 · 1 min]
 La normativa pide que el código esté libre de errores y que haya una batería de pruebas. Hay 82 pruebas automáticas con flutter_test.
 Las que más: la validación del JSON, 22, porque si los datos están mal todo lo demás da igual; y el motor, 17: la fórmula, el peso doble, que «sin postura» no cuente como 0, la afinidad nula y los niveles de fiabilidad.
 La caché tiene 12: descarga, misma versión, versión nueva, sin conexión, Firestore colgado, datos inválidos y copia corrupta.
 Y hay pruebas de widgets de las pantallas principales.
-En cada cambio, GitHub Actions pasa el formato, el análisis estático, todas las pruebas y una importación simulada. La última ejecución en main terminó sin errores.
+En cada cambio, GitHub Actions pasa el formato, el análisis estático, todas las pruebas y una importación simulada. La última ejecución en main terminó sin errores. Además, lo he probado a mano: el recorrido completo en la web publicada y el APK instalado en un móvil real, un OnePlus Nord N10 5G con Android 11.
 (Si da tiempo y lo piden: lanzar flutter test en directo, tarda menos de un minuto.)`);
   }
 
