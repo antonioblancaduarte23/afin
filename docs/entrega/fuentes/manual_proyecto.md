@@ -661,6 +661,7 @@ Se dedicaron unas 136 horas (estimación a posteriori; no se llevó registro hor
 
 - Algunos partidos tienen pocas posturas con fuente (en el 29-N, CC 10 de 27, EAJ-PNV 14 y Junts 16; en el 23-J, la CUP 6), lo que la app señala con fiabilidad baja o media.
 - La codificación de posturas es manual; aunque cada una tiene su cita y está revisada, otra persona podría codificar alguna de forma distinta.
+- Sin conexión, la app funciona con la copia local, pero los enlaces a las fuentes (programas electorales y votaciones del Congreso) abren páginas externas y necesitan internet. Las citas sí se ven, porque van en los datos.
 - El APK se firma con la clave de depuración, suficiente para instalarlo desde el portal pero no para publicarlo en Google Play.
 - La app usa la paleta de colores de Material por defecto; la identidad visual del portal no se ha trasladado todavía a la app.
 
@@ -706,7 +707,7 @@ Ejemplos de casos de prueba del motor:
 | Sin preguntas en común | ninguna respuesta coincide con una postura | afinidad `null`, partido al final | Correcto |
 | CUP 23-J | 6 de 27 posturas | fiabilidad baja | Correcto |
 
-Pruebas manuales: recorrido completo en la versión web publicada (29-N en Barcelona y 23-J en Teruel), recarga de la página a mitad del cuestionario, apertura de las fuentes y comprobación de los avisos (son las capturas de este manual). En Android se ha instalado el APK 1.0.0 en un móvil real, un OnePlus Nord N10 5G con Android 11, y la aplicación ha funcionado correctamente.
+Pruebas manuales: recorrido completo en la web publicada (29-N en Barcelona y 23-J en Teruel), recarga a mitad del cuestionario, apertura de las fuentes y comprobación de los avisos (son las capturas de este manual). El APK 1.0.0 se ha probado en un móvil real, un OnePlus Nord N10 5G con Android 11, también en modo avión: todo funciona con la copia local salvo los programas electorales, que son enlaces externos (apartado 8.4).
 
 ## 9.2. Afirmaciones del cuestionario (29-N)
 
