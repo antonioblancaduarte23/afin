@@ -15,7 +15,7 @@ Proyecto Integrado del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM)
 | Presentación de la defensa | [docs/entrega/presentacion/](docs/entrega/presentacion/) |
 | Diagramas (arquitectura, modelo de datos, navegación, Gantt) | [docs/entrega/diagramas/](docs/entrega/diagramas/) |
 | Capturas de la app y del portal | [docs/entrega/capturas/](docs/entrega/capturas/) |
-| Diseño en Figma | https://www.figma.com/design/ACZZcef1t2gEfY4qTBxPtv |
+| Diseño en Figma | https://www.figma.com/design/ACZZcef1t2gEfY4qTBxPtv (pantallas exportadas en [docs/entrega/capturas/figma/](docs/entrega/capturas/figma/)) |
 | Datos de trabajo (revisión de posturas, votaciones) | [docs/datos/](docs/datos/) |
 
 El índice completo de la documentación está en [docs/entrega/README.md](docs/entrega/README.md).

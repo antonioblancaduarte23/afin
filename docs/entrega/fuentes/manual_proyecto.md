@@ -220,7 +220,11 @@ La neutralidad de la herramienta depende tanto de los datos como del código, as
 
 La interfaz sigue Material 3 y tiene cuatro pantallas (inicio, cuestionario, resultados y ficha de partido), pensadas primero para el móvil y limitadas a 640 píxeles de ancho en pantallas grandes para que el texto se lea bien. La identidad visual (logo de dos círculos superpuestos cuya zona común representa la afinidad, verde petróleo #0A7C78 y tinta #15202B, tipografías Bricolage Grotesque y Atkinson Hyperlegible) evita a propósito los colores asociados a los grandes partidos.
 
-[PENDIENTE ANTONIO: insertar aquí las imágenes del diseño en Figma (wireframes o prototipo de las cuatro pantallas) y el enlace al fichero de Figma.]
+El diseño de la interfaz está recogido en Figma (https://www.figma.com/design/ACZZcef1t2gEfY4qTBxPtv). El fichero tiene tres páginas: una **guía de estilo** con la paleta de Material 3 de la app (generada a partir del color índigo) y los estilos de texto en Roboto; una **biblioteca de componentes** (barras superiores, botones, desplegable, interruptor de «tema importante», fila de resultado y bloque de postura), y las **nueve pantallas** del recorrido a tamaño de móvil (390 × 844 píxeles). La app usa ese tema de Material 3; la identidad en verde petróleo se reserva para el logo y el portal web.
+
+![Figura 4. Prototipo en Figma (1): inicio, selector de provincia, provincia elegida y cuestionario, con y sin la marca de tema importante.](img/figma_a.png){w=17}
+
+![Figura 5. Prototipo en Figma (2): resultados, resultados con un partido pulsado, comparativa con un partido y fuentes de cada postura.](img/figma_b.png){w=17}
 
 # 5. ESPECIFICACIONES DEL SISTEMA
 
@@ -309,7 +313,7 @@ Los actores son el **usuario** (cualquier persona, sin registro) y el **administ
 | Resultado | Texto «N partidos se presentan en tu provincia: …» y botón Empezar. |
 | Excepciones | Si los datos no se pueden cargar, se muestra «No se pudieron cargar los datos». Cambiar de elección borra las respuestas; cambiar solo de provincia las conserva. |
 
-![Figura 4. Pantalla de inicio sin provincia y con Barcelona elegida.](img/p_01_inicio.png){w=13}
+![Figura 6. Pantalla de inicio sin provincia y con Barcelona elegida.](img/p_01_inicio.png){w=13}
 
 ### OP-02. Responder una afirmación
 
@@ -335,7 +339,7 @@ Los actores son el **usuario** (cualquier persona, sin registro) y el **administ
 | Resultado | La pregunta pesa 2 en la media; en la comparativa aparece «(importante)». |
 | Excepciones | Si la pregunta se salta, la marca no tiene efecto en el cálculo. |
 
-![Figura 5. Cuestionario: una afirmación y la misma con la marca de tema importante.](img/p_04_pregunta.png){w=13}
+![Figura 7. Cuestionario: una afirmación y la misma con la marca de tema importante.](img/p_04_pregunta.png){w=13}
 
 ### OP-04. Saltar una afirmación y volver atrás
 
@@ -361,7 +365,7 @@ Los actores son el **usuario** (cualquier persona, sin registro) y el **administ
 | Resultado | El cuestionario se reanuda. |
 | Excepciones | Si el progreso guardado está dañado, se descarta y la app empieza de cero sin fallar. |
 
-![Figura 6. Inicio con progreso guardado y cuestionario reanudado tras recargar la página.](img/p_11_continuar.png){w=13}
+![Figura 8. Inicio con progreso guardado y cuestionario reanudado tras recargar la página.](img/p_11_continuar.png){w=13}
 
 ### OP-06. Ver resultados
 
@@ -375,7 +379,7 @@ Los actores son el **usuario** (cualquier persona, sin registro) y el **administ
 | Resultado | Ranking ordenado de mayor a menor afinidad; los partidos sin preguntas en común van al final. |
 | Excepciones | Con menos de 10 respuestas aparece el aviso global «Has respondido pocas preguntas». Si se ha descartado alguna afirmación, se explica al final. |
 
-![Figura 7. Resultados con 24 respuestas (29-N, Barcelona) y con solo 6 (23-J, Teruel), con el aviso global y fiabilidad baja.](img/p_06_resultados.png){w=13}
+![Figura 9. Resultados con 24 respuestas (29-N, Barcelona) y con solo 6 (23-J, Teruel), con el aviso global y fiabilidad baja.](img/p_06_resultados.png){w=13}
 
 ### OP-07. Consultar la ficha de un partido y sus fuentes
 
@@ -389,7 +393,7 @@ Los actores son el **usuario** (cualquier persona, sin registro) y el **administ
 | Resultado | Ficha del partido. Las preguntas que no cuentan lo indican («No cuenta: pregunta saltada» o «el partido no tiene postura clara»). Si programa y voto se contradicen, aparece un aviso con la discrepancia. |
 | Excepciones | Si el partido no publicó un programa enlazable, se indica que sus posturas salen solo de votaciones. Un identificador inexistente muestra «Partido no disponible». |
 
-![Figura 8. Ficha de Junts: enlace al programa, fiabilidad media, citas, aviso de discrepancia programa/voto y postura tomada de una votación en el Congreso.](img/p_08_ficha_partido.png){w=13}
+![Figura 10. Ficha de Junts: enlace al programa, fiabilidad media, citas, aviso de discrepancia programa/voto y postura tomada de una votación en el Congreso.](img/p_08_ficha_partido.png){w=13}
 
 ### OP-08. Abrir la fuente de una postura
 
@@ -439,13 +443,13 @@ Los actores son el **usuario** (cualquier persona, sin registro) y el **administ
 | Resultado | Confirmación del envío; en Descarga, el APK con su versión y huella SHA-256 y el acceso a la versión web. |
 | Excepciones | El formulario valida los campos antes de enviar; las reglas de Firestore rechazan campos de más o tamaños fuera de rango. |
 
-![Figura 9. Portal web: página de inicio.](img/portal_index.png){w=16}
+![Figura 11. Portal web: página de inicio.](img/portal_index.png){w=16}
 
-![Figura 10. Portal web: página de descarga con el APK y su huella SHA-256.](img/portal_descarga.png){w=16}
+![Figura 12. Portal web: página de descarga con el APK y su huella SHA-256.](img/portal_descarga.png){w=16}
 
 ## 6.2. Interfaz y navegación
 
-![Figura 11. Esquema de navegación de la aplicación.](img/nav.png){w=17}
+![Figura 13. Esquema de navegación de la aplicación.](img/nav.png){w=17}
 
 | Pantalla | Ruta | Desde | Hacia |
 |---|---|---|---|
@@ -468,13 +472,13 @@ Como las rutas son URL, en la versión web se puede recargar o compartir la dire
 | fake_cloud_firestore | ^4.5.0 (pruebas) | Firestore en memoria para probar la caché |
 | googleapis_auth, http, crypto | (importador) | Autenticación, API REST de Firestore y SHA-256 |
 
-Gráficos: el logo y los iconos del portal son SVG hechos a mano; los diagramas de este manual se han generado a partir del propio código y datos del proyecto. [PENDIENTE ANTONIO: añadir aquí si el diseño de Figma incluye otros gráficos.]
+Gráficos: el logo y los iconos del portal son SVG hechos a mano; los diagramas de este manual se han generado a partir del propio código y datos del proyecto. Los iconos de la app y del prototipo de Figma son los de Material Design que incluye Flutter.
 
 # 7. CÓDIGO FUENTE RELEVANTE
 
 ## 7.1. Arquitectura
 
-![Figura 12. Capas de la aplicación y servicios externos.](img/arq.png){w=17}
+![Figura 14. Capas de la aplicación y servicios externos.](img/arq.png){w=17}
 
 El código está separado en capas. El **dominio** (`lib/src/domain/`) es Dart puro, sin Flutter ni Firebase: modelo, motor, filtro por provincia y descarte de afirmaciones. Eso permite probarlo de forma aislada y reutilizarlo en el importador. La capa de **datos** decide de dónde salen las elecciones, el **estado** (Riverpod) une datos, motor y progreso, y la **interfaz** solo pinta.
 
